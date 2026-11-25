@@ -728,6 +728,7 @@ export type Database = {
         Returns: string;
       };
       delete_own_account: { Args: Record<PropertyKey, never>; Returns: undefined };
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       family_member_limit: { Args: Record<PropertyKey, never>; Returns: number };
       register_menu_import: { Args: { p_restaurant_id: string }; Returns: string };
       set_dish_allergens: {
