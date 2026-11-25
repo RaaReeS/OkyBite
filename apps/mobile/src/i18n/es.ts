@@ -366,6 +366,11 @@ export const es = {
     deleteConfirm: "Borrar mi cuenta",
     cancel: "Cancelar",
     error: "No se ha podido completar la acción. Inténtalo de nuevo.",
+    exportDescription:
+      "Descarga una copia de los datos que SafeBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
+    export: "Descargar mis datos",
+    exportRateLimited: "Has descargado tus datos demasiadas veces hoy. Inténtalo de nuevo mañana.",
+    exportFailed: "No hemos podido preparar tus datos. Inténtalo de nuevo más tarde.",
   },
 };
 

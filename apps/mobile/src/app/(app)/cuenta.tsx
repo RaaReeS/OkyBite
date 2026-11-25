@@ -1,11 +1,12 @@
 import { Stack } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, Alert, Text, View } from "react-native";
+import { StyleSheet, Alert, Share, Text, View } from "react-native";
 import { Button } from "@/components/button";
 import { Notice } from "@/components/notice";
 import { Screen } from "@/components/screen";
 import { Card, IconBadge } from "@/components/ui";
 import { getMessages } from "@/i18n";
+import { exportMyData } from "@/lib/export-data";
 import { clearHistory } from "@/lib/product-history";
 import { deleteMyAccount, withdrawHealthConsent } from "@/lib/profile";
 import { useSession } from "@/lib/session";
@@ -29,7 +30,7 @@ export default function AccountScreen() {
   const { session } = useSession();
   const { state, reload, userId } = useHealthProfile();
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
-  const [busy, setBusy] = useState<"withdraw" | "delete" | "signout" | null>(null);
+  const [busy, setBusy] = useState<"withdraw" | "delete" | "signout" | "export" | null>(null);
 
   const hasConsent = state.status === "ready" && state.profile.consentGivenAt !== null;
 
@@ -57,6 +58,23 @@ export default function AccountScreen() {
       setNotice({ tone: "error", text: t.account.error });
       setBusy(null);
     }
+  }
+
+  async function exportData() {
+    setBusy("export");
+    const result = await exportMyData();
+    if (result.ok) {
+      setNotice(null);
+      // La hoja nativa de compartir permite guardarlo en Archivos o enviarlo.
+      await Share.share({ title: result.fileName, message: result.json }).catch(() => undefined);
+    } else {
+      setNotice({
+        tone: "error",
+        text:
+          result.reason === "rate_limited" ? t.account.exportRateLimited : t.account.exportFailed,
+      });
+    }
+    setBusy(null);
   }
 
   async function signOut() {
@@ -99,6 +117,19 @@ export default function AccountScreen() {
             }
           />
         ) : null}
+      </Card>
+
+      <Card>
+        <View style={styles.row}>
+          <IconBadge icon="download-outline" />
+          <Text style={[typography.body, styles.flex]}>{t.account.exportDescription}</Text>
+        </View>
+        <Button
+          label={t.account.export}
+          variant="secondary"
+          loading={busy === "export"}
+          onPress={() => void exportData()}
+        />
       </Card>
 
       <Button
