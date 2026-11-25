@@ -319,6 +319,42 @@ export const es = {
       cancel: "Cancelar",
     },
   },
+  audit: {
+    manage: "Historial de cambios",
+    title: "Historial de cambios",
+    description:
+      "Registro de los cambios de tu carta: quién los hizo y cómo era antes. Solo se puede consultar; no se puede editar ni borrar.",
+    listLabel: "Cambios de la carta",
+    empty: "Aún no hay cambios registrados.",
+    filterLabel: "Filtrar por plato",
+    allDishes: "Todos los platos",
+    filter: "Filtrar",
+    newer: "← Más recientes",
+    older: "Anteriores →",
+    actors: { owner: "Tú", admin: "Administración de SafeBite", system: "Sistema" },
+    dishCreated: (name: string) => `Plato creado: ${name}`,
+    dishDeleted: (name: string) => `Plato eliminado: ${name}`,
+    dishChanged: (name: string) => `Plato «${name}» modificado`,
+    allergenCreated: (allergen: string, level: string) =>
+      `Alérgeno «${allergen}» declarado: ${level}`,
+    allergenChanged: (allergen: string, from: string, to: string) =>
+      `Alérgeno «${allergen}» cambiado de ${from} a ${to}`,
+    allergenDeleted: (allergen: string, level: string) =>
+      `Declaración de «${allergen}» retirada (antes: ${level})`,
+    fields: {
+      name: "nombre",
+      description: "descripción",
+      price_cents: "precio",
+      category: "categoría",
+      ingredients: "ingredientes",
+      is_active: "visible en la carta",
+      hidden_by_admin: "oculto por la administración",
+    },
+    change: (field: string, from: string, to: string) => `${field}: ${from} → ${to}`,
+    yes: "sí",
+    no: "no",
+    noValue: "—",
+  },
   dataExport: {
     title: "Mis datos",
     description:

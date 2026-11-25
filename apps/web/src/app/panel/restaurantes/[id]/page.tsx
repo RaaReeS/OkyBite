@@ -42,6 +42,13 @@ export default async function RestaurantPage({ params }: PageProps<"/panel/resta
         <ButtonLink href={`/panel/restaurantes/${restaurant.id}/platos`} icon="list">
           {t.dishes.manage}
         </ButtonLink>
+        <ButtonLink
+          href={`/panel/restaurantes/${restaurant.id}/historial`}
+          variant="secondary"
+          icon="time"
+        >
+          {t.audit.manage}
+        </ButtonLink>
         <ButtonLink href={`/panel/restaurantes/${restaurant.id}/qr`} variant="secondary" icon="qr">
           {t.qr.manage}
         </ButtonLink>
