@@ -24,6 +24,7 @@ import { IconBadge } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { STATUS_STYLES } from "@/components/ui/status";
 import { AllergenIcon } from "./allergen-icon";
+import { ReportDish } from "./report-dish";
 
 type MenuViewProps = {
   restaurant: MenuRestaurant;
@@ -34,6 +35,11 @@ type MenuViewProps = {
    * carta parte de las alergias de todas (seleccionadas por defecto).
    */
   diner?: { consentGiven: boolean; people: Person[] } | null;
+  /**
+   * «Avisar de un error» en cada plato y en toda la carta. Ausente en la vista
+   * previa del panel: el dueño no se avisa a sí mismo.
+   */
+  report?: { signedIn: boolean; loginHref: string };
 };
 
 function sameAllergens(a: readonly Allergen[], b: readonly Allergen[]): boolean {
@@ -48,7 +54,7 @@ function sameAllergens(a: readonly Allergen[], b: readonly Allergen[]): boolean 
  * Privacidad: las alergias seleccionadas viven solo en el estado de este
  * componente. No se guardan (ni URL, ni almacenamiento local) ni se envían.
  */
-export function MenuView({ restaurant, dishes, diner = null }: MenuViewProps) {
+export function MenuView({ restaurant, dishes, diner = null, report }: MenuViewProps) {
   const t = getMessages();
   const people = diner?.consentGiven ? diner.people : null;
   // Por defecto, para todas las personas: un plato apto lo es para toda la familia.
@@ -248,12 +254,29 @@ export function MenuView({ restaurant, dishes, diner = null }: MenuViewProps) {
             <h2 className="text-lg font-semibold">{section.category ?? t.menu.uncategorized}</h2>
             <ul className="flex flex-col gap-3">
               {visible.map((item) => (
-                <DishCard key={item.dish.id} item={item} profile={profile} />
+                <DishCard
+                  key={item.dish.id}
+                  item={item}
+                  profile={profile}
+                  report={
+                    report === undefined ? undefined : { ...report, restaurantId: restaurant.id }
+                  }
+                />
               ))}
             </ul>
           </section>
         );
       })}
+
+      {report === undefined ? null : (
+        <ReportDish
+          restaurantId={restaurant.id}
+          dishId={null}
+          dishName={null}
+          signedIn={report.signedIn}
+          loginHref={report.loginHref}
+        />
+      )}
 
       <aside className="flex flex-col items-start gap-2 rounded-2xl bg-primary-soft p-5 text-primary-strong">
         <p className="text-sm">{t.appPromo.text}</p>
@@ -323,9 +346,10 @@ const STATUS_COLOR: Record<FilterStatus, string> = {
 type DishCardProps = {
   item: EvaluatedDish<MenuDish>;
   profile: readonly Allergen[];
+  report?: { signedIn: boolean; loginHref: string; restaurantId: string } | undefined;
 };
 
-function DishCard({ item, profile }: DishCardProps) {
+function DishCard({ item, profile, report }: DishCardProps) {
   const t = getMessages();
   const { dish, evaluation } = item;
   const filtering = profile.length > 0;
@@ -416,6 +440,16 @@ function DishCard({ item, profile }: DishCardProps) {
           </>
         )}
       </div>
+
+      {report === undefined ? null : (
+        <ReportDish
+          restaurantId={report.restaurantId}
+          dishId={dish.id}
+          dishName={dish.name}
+          signedIn={report.signedIn}
+          loginHref={report.loginHref}
+        />
+      )}
     </li>
   );
 }

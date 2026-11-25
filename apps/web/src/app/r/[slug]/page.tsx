@@ -47,5 +47,15 @@ async function PublicMenu({ params }: Pick<PageProps<"/r/[slug]">, "params">) {
   const [menu, diner] = await Promise.all([getPublicMenu(slug), getPeopleIfDiner()]);
   if (menu === null) notFound();
   // Con sesión de comensal, la carta parte de su perfil y el de su familia (solo lo ve él).
-  return <MenuView restaurant={menu.restaurant} dishes={menu.dishes} diner={diner} />;
+  return (
+    <MenuView
+      restaurant={menu.restaurant}
+      dishes={menu.dishes}
+      diner={diner}
+      report={{
+        signedIn: diner !== null,
+        loginHref: `/login?next=${encodeURIComponent(`/r/${slug}`)}`,
+      }}
+    />
+  );
 }
