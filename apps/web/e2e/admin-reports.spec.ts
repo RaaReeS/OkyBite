@@ -1,40 +1,13 @@
-import { expect, test, type Browser } from "@playwright/test";
-import {
-  createRestaurant,
-  loginAsAdmin,
-  registerDiner,
-  registerOwner,
-  restaurantForm,
-  verifyRestaurantAsAdmin,
-} from "./helpers";
+import { expect, test } from "@playwright/test";
+import { createPublishedRestaurantWithDish, loginAsAdmin, registerDiner } from "./helpers";
 
 const DISH = "Plato reportado";
-
-/** Restaurante propio, publicado y verificado, con un plato. Así no se tocan los platos del seed. */
-async function setupRestaurant(browser: Browser) {
-  const owner = await browser.newPage();
-  await registerOwner(owner);
-  const { name, url } = await createRestaurant(owner);
-  const slug = await restaurantForm(owner).getByLabel("Dirección de la carta").inputValue();
-
-  await owner.goto(`${url}/platos/nuevo`);
-  const dishForm = owner.getByRole("form", { name: "Datos del plato" });
-  await dishForm.getByLabel("Nombre del plato").fill(DISH);
-  await dishForm.getByRole("button", { name: "Crear plato" }).click();
-  await expect(owner).toHaveURL(/\/platos\/[0-9a-f-]{36}$/);
-
-  await owner.goto(url);
-  await owner.getByRole("button", { name: "Publicar carta" }).click();
-  await expect(owner.getByText("Publicado", { exact: true })).toBeVisible();
-  await verifyRestaurantAsAdmin(url);
-  return { name, slug, owner };
-}
 
 test.describe("avisos de errores (administración)", () => {
   test("el admin ve el aviso sin saber quién lo envió, oculta el plato y lo resuelve", async ({
     browser,
   }) => {
-    const { name, slug } = await setupRestaurant(browser);
+    const { name, slug } = await createPublishedRestaurantWithDish(browser, DISH);
 
     const diner = await browser.newPage();
     const dinerEmail = await registerDiner(diner);

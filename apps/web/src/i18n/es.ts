@@ -319,6 +319,20 @@ export const es = {
       cancel: "Cancelar",
     },
   },
+  reportNotices: {
+    dish: (n: number) =>
+      n === 1
+        ? "1 persona ha avisado de un posible error en este plato"
+        : `${n} personas han avisado de un posible error en este plato`,
+    menu: (n: number) =>
+      n === 1
+        ? "1 persona ha avisado de un posible error en tu carta"
+        : `${n} personas han avisado de un posible error en tu carta`,
+    advice: "Revisa su declaración y confirma con tu cocina.",
+    hidden: "Plato oculto por una incidencia reportada",
+    hiddenAdvice:
+      "No se muestra en tu carta pública. SafeBite lo mostrará de nuevo cuando se haya revisado.",
+  },
   reports: {
     signIn: "Inicia sesión para avisar de un error",
     open: "Avisar de un error",

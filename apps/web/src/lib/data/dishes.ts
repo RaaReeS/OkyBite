@@ -6,7 +6,7 @@ import { isUuid } from "@/lib/ids";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const DISH_COLUMNS =
-  "id, restaurant_id, name, description, price_cents, category, ingredients, is_active, sort_order, updated_at, allergen_suggestions";
+  "id, restaurant_id, name, description, price_cents, category, ingredients, is_active, sort_order, updated_at, allergen_suggestions, hidden_by_admin";
 
 /**
  * Alérgenos propuestos al importar la carta (pendientes de confirmar). Se

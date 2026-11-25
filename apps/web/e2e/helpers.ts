@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Browser, type Page } from "@playwright/test";
 
 // Buzón de pruebas de Supabase local: los emails de Auth no salen a internet.
 const MAILPIT_URL = "http://127.0.0.1:54324";
@@ -333,4 +333,48 @@ export async function setVerificationAsAdmin(
 
 export async function verifyRestaurantAsAdmin(restaurantPanelUrl: string) {
   await setVerificationAsAdmin(restaurantPanelUrl, "verified");
+}
+
+/**
+ * Restaurante propio, publicado y verificado, con un plato. Así los tests que
+ * ocultan platos o reciben avisos no tocan los datos del seed, que usan otras
+ * specs en paralelo. Devuelve la página del dueño (con su sesión abierta).
+ */
+export async function createPublishedRestaurantWithDish(browser: Browser, dishName: string) {
+  const owner = await browser.newPage();
+  await registerOwner(owner);
+  const { name, url } = await createRestaurant(owner);
+  const slug = await restaurantForm(owner).getByLabel("Dirección de la carta").inputValue();
+
+  await owner.goto(`${url}/platos/nuevo`);
+  const dishForm = owner.getByRole("form", { name: "Datos del plato" });
+  await dishForm.getByLabel("Nombre del plato").fill(dishName);
+  await dishForm.getByRole("button", { name: "Crear plato" }).click();
+  await expect(owner).toHaveURL(/\/platos\/[0-9a-f-]{36}$/);
+  const dishId = /\/platos\/([0-9a-f-]{36})$/.exec(owner.url())?.[1] as string;
+
+  await owner.goto(url);
+  await owner.getByRole("button", { name: "Publicar carta" }).click();
+  await expect(owner.getByText("Publicado", { exact: true })).toBeVisible();
+  await verifyRestaurantAsAdmin(url);
+  return { name, url, slug, dishId, owner };
+}
+
+/** Oculta o muestra un plato como administrador (lo que hace /admin/reportes). */
+export async function setDishHiddenAsAdmin(dishId: string, hidden: boolean) {
+  const env = localEnv();
+  const token = process.env.E2E_ADMIN_TOKEN ?? (await createAdminApiToken());
+  const response = await fetch(
+    `${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/rpc/admin_set_dish_hidden`,
+    {
+      method: "POST",
+      headers: {
+        apikey: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_dish_id: dishId, p_hidden: hidden }),
+    },
+  );
+  expect(response.status).toBe(204);
 }
