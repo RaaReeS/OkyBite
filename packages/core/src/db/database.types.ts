@@ -178,6 +178,55 @@ export type Database = {
           },
         ];
       };
+      menu_audit_log: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          actor_kind: string;
+          allergen: Database["public"]["Enums"]["allergen"] | null;
+          created_at: string;
+          dish_id: string | null;
+          dish_name: string | null;
+          field: string;
+          id: string;
+          new_value: Json | null;
+          old_value: Json | null;
+          restaurant_id: string;
+          restaurant_name: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          actor_kind: string;
+          allergen?: Database["public"]["Enums"]["allergen"] | null;
+          created_at?: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          field: string;
+          id?: string;
+          new_value?: Json | null;
+          old_value?: Json | null;
+          restaurant_id: string;
+          restaurant_name?: string | null;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          actor_kind?: string;
+          allergen?: Database["public"]["Enums"]["allergen"] | null;
+          created_at?: string;
+          dish_id?: string | null;
+          dish_name?: string | null;
+          field?: string;
+          id?: string;
+          new_value?: Json | null;
+          old_value?: Json | null;
+          restaurant_id?: string;
+          restaurant_name?: string | null;
+        };
+        Relationships: [];
+      };
       menu_imports: {
         Row: {
           created_at: string;
