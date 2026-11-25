@@ -429,6 +429,7 @@ export const es = {
       requests: "Solicitudes",
       restaurants: "Verificación de restaurantes",
       plans: "Planes",
+      reports: "Avisos de errores",
     },
     plans: {
       title: "Planes de las cuentas",
@@ -519,6 +520,28 @@ export const es = {
       noteHint: "El dueño lo verá en su panel.",
       noteRequired: "Escribe el motivo: el dueño lo verá en su panel.",
       noteTooLong: (max: number) => `El motivo puede tener como mucho ${max} caracteres.`,
+    },
+    reports: {
+      title: "Avisos de errores en las cartas",
+      description:
+        "Avisos de comensales sobre errores en una carta. No se muestra quién avisó. El texto libre solo lo ves tú: el restaurante recibe un aviso anónimo, sin texto, de los motivos graves.",
+      filterLabel: "Filtrar por estado",
+      filters: { pendientes: "Pendientes", resueltos: "Resueltos", todos: "Todos" },
+      empty: {
+        pendientes: "No hay avisos pendientes.",
+        resueltos: "Aún no has resuelto ningún aviso.",
+        todos: "Todavía no hay avisos.",
+      },
+      wholeMenu: "Toda la carta",
+      dishRemoved: "Plato eliminado",
+      dishHidden: "Plato oculto",
+      noDetails: "Sin texto",
+      statuses: { open: "Pendiente", resolved: "Resuelto", dismissed: "Descartado" },
+      hide: "Ocultar plato",
+      show: "Mostrar plato",
+      resolve: "Marcar como resuelto",
+      dismiss: "Descartar",
+      reopen: "Reabrir",
     },
     requests: {
       title: "Solicitudes de restaurantes",

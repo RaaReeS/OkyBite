@@ -1,5 +1,6 @@
 import "server-only";
 import type { ReportReason } from "@safebite/core";
+import { requireAdmin } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type CreateReportResult =
@@ -31,3 +32,18 @@ export async function createMenuReport(input: {
   if (error.code === "P0002") return { ok: false, code: "not_found" };
   return { ok: false, code: "failed" };
 }
+
+/**
+ * Avisos de todos los restaurantes, para el administrador. La función de la base
+ * de datos vuelve a exigir el rol admin con el segundo paso y no devuelve quién
+ * avisó.
+ */
+export async function listReports() {
+  await requireAdmin();
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("admin_list_reports");
+  if (error) throw error;
+  return data;
+}
+
+export type AdminReport = Awaited<ReturnType<typeof listReports>>[number];

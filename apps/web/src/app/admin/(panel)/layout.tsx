@@ -29,6 +29,7 @@ async function AdminShell({ children }: { children: ReactNode }) {
       nav={[
         { href: "/admin/restaurantes", label: t.admin.nav.restaurants, icon: "storefront" },
         { href: "/admin/solicitudes", label: t.admin.nav.requests, icon: "list" },
+        { href: "/admin/reportes", label: t.admin.nav.reports, icon: "warning" },
         { href: "/admin/planes", label: t.admin.nav.plans, icon: "star" },
       ]}
     >
