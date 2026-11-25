@@ -97,6 +97,16 @@ export default function RestaurantMenuScreen() {
   const hasConsent =
     profileState.status === "ready" && profileState.profile.consentGivenAt !== null;
 
+  /** Abre «Avisar de un error» (dishId nulo: toda la carta). Los ids se validan en la base de datos. */
+  const openReport = (dishId: string | null, dishName: string | null) =>
+    router.push({
+      pathname: "/avisar-error",
+      params: {
+        restaurantId: restaurant.id,
+        ...(dishId === null || dishName === null ? {} : { dishId, dishName }),
+      },
+    });
+
   const toggle = (allergen: Allergen) =>
     setSelection((current) => {
       const base = current ?? profileAllergens;
@@ -242,11 +252,18 @@ export default function RestaurantMenuScreen() {
               {section.category ?? t.menu.uncategorized}
             </Text>
             {visible.map((item) => (
-              <DishCard key={item.dish.id} item={item} profile={applied} />
+              <DishCard
+                key={item.dish.id}
+                item={item}
+                profile={applied}
+                onReport={() => openReport(item.dish.id, item.dish.name)}
+              />
             ))}
           </View>
         );
       })}
+
+      <ReportLink label={t.report.forMenu} onPress={() => openReport(null, null)} />
 
       <Notice tone="warning" text={`${FILTER_SOURCE_NOTICE.es} ${FILTER_DISCLAIMER.es}`} />
     </Screen>
@@ -270,7 +287,31 @@ function AllergenList({ label, allergens }: { label: string; allergens: readonly
   );
 }
 
-function DishCard({ item, profile }: { item: EvaluatedDish<MenuDish>; profile: Allergen[] }) {
+/** Enlace discreto «Avisar de un error»: texto corto a la vista, nombre completo para el lector de pantalla. */
+function ReportLink({ label, onPress }: { label: string; onPress: () => void }) {
+  const styles = useStyles();
+  const t = getMessages();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={styles.reportLink}
+    >
+      <Text style={styles.reportLinkText}>{t.report.open}</Text>
+    </Pressable>
+  );
+}
+
+function DishCard({
+  item,
+  profile,
+  onReport,
+}: {
+  item: EvaluatedDish<MenuDish>;
+  profile: Allergen[];
+  onReport: () => void;
+}) {
   const styles = useStyles();
   const t = getMessages();
   const { dish, evaluation } = item;
@@ -327,6 +368,8 @@ function DishCard({ item, profile }: { item: EvaluatedDish<MenuDish>; profile: A
           ) : null}
         </>
       )}
+
+      <ReportLink label={t.report.forDish(dish.name)} onPress={onReport} />
     </View>
   );
 }
@@ -334,6 +377,8 @@ function DishCard({ item, profile }: { item: EvaluatedDish<MenuDish>; profile: A
 const useStyles = makeStyles(({ colors, shadow }) =>
   StyleSheet.create({
     flex: { flex: 1 },
+    reportLink: { minHeight: 44, alignSelf: "flex-start", justifyContent: "center" },
+    reportLinkText: { fontFamily: fonts.semibold, fontSize: 14, color: colors.accent },
     loading: { gap: spacing.md },
     headerRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
     addressRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },

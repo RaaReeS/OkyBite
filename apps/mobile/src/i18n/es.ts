@@ -276,6 +276,24 @@ export const es = {
     error: "No se ha podido enviar la solicitud. Inténtalo de nuevo.",
     tooMany: "Has enviado muchas solicitudes hoy. Vuelve a intentarlo mañana.",
   },
+  report: {
+    title: "Avisar de un error",
+    forDish: (dish: string) => `Avisar de un error en ${dish}`,
+    forMenu: "Avisar de un error en la carta",
+    open: "Avisar de un error",
+    reasonLegend: "¿Qué ocurre?",
+    detailsLabel: "Cuéntanos más (opcional)",
+    detailsHint:
+      "No incluyas datos de salud. Este texto solo lo ve el equipo de SafeBite: el restaurante nunca lo ve.",
+    send: "Enviar aviso",
+    thanks: "Gracias. Hemos recibido tu aviso y lo revisaremos.",
+    back: "Volver a la carta",
+    reasonRequired: "Elige un motivo.",
+    duplicate: "Ya avisaste de este plato. Lo estamos revisando.",
+    rateLimited: "Has enviado demasiados avisos hoy. Inténtalo de nuevo mañana.",
+    notFound: "Esta carta ya no está disponible.",
+    failed: "No se ha podido completar la acción. Inténtalo de nuevo.",
+  },
   consent: {
     title: "Tus datos de salud",
     intro:
