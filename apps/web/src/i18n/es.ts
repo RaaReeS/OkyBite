@@ -371,12 +371,12 @@ export const es = {
     dishCreated: (name: string) => `Plato creado: ${name}`,
     dishDeleted: (name: string) => `Plato eliminado: ${name}`,
     dishChanged: (name: string) => `Plato «${name}» modificado`,
-    allergenCreated: (allergen: string, level: string) =>
-      `Alérgeno «${allergen}» declarado: ${level}`,
-    allergenChanged: (allergen: string, from: string, to: string) =>
-      `Alérgeno «${allergen}» cambiado de ${from} a ${to}`,
-    allergenDeleted: (allergen: string, level: string) =>
-      `Declaración de «${allergen}» retirada (antes: ${level})`,
+    allergenCreated: (dish: string, allergen: string, level: string) =>
+      `${dish}: alérgeno «${allergen}» declarado: ${level}`,
+    allergenChanged: (dish: string, allergen: string, from: string, to: string) =>
+      `${dish}: alérgeno «${allergen}» cambiado de ${from} a ${to}`,
+    allergenDeleted: (dish: string, allergen: string, level: string) =>
+      `${dish}: declaración de «${allergen}» retirada (antes: ${level})`,
     fields: {
       name: "nombre",
       description: "descripción",

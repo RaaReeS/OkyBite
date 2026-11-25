@@ -76,7 +76,7 @@ export async function listMyCategories(restaurantId: string): Promise<string[]> 
 }
 
 /**
- * Carta tal como la verían los clientes (solo platos activos), para la vista
+ * Carta tal como la verían los clientes (solo platos activos y no ocultos por el admin), para la vista
  * previa del panel. Se lee con la sesión del dueño (RLS), así que funciona
  * aunque la carta no esté publicada. Devuelve la misma forma que getPublicMenu.
  */
@@ -89,6 +89,7 @@ export async function getMyMenuPreview(restaurantId: string) {
     .select("id, name, description, price_cents, category, ingredients, sort_order")
     .eq("restaurant_id", restaurant.id)
     .eq("is_active", true)
+    .eq("hidden_by_admin", false)
     .order("sort_order");
   if (error) throw error;
 
@@ -111,7 +112,7 @@ export async function getMyMenuPreview(restaurantId: string) {
 
 /**
  * Datos de la tabla de alérgenos imprimible: el restaurante y sus platos
- * activos con lo declarado. Solo para su dueño; si no, null (la ruta da 404).
+ * activos y no ocultos por el admin con lo declarado. Solo para su dueño; si no, null (la ruta da 404).
  */
 export async function getMyAllergenTableData(restaurantId: string) {
   const restaurant = await findMyRestaurantForDownload(restaurantId);
@@ -123,6 +124,7 @@ export async function getMyAllergenTableData(restaurantId: string) {
     .select("id, name, category, sort_order")
     .eq("restaurant_id", restaurant.id)
     .eq("is_active", true)
+    .eq("hidden_by_admin", false)
     .order("sort_order");
   if (error) throw error;
 

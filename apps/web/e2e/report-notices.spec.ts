@@ -60,7 +60,7 @@ test.describe("avisos de errores en el panel del restaurante", () => {
   test("un plato oculto por el admin se avisa al dueño, que no puede volver a mostrarlo", async ({
     browser,
   }) => {
-    const { owner, url, dishId } = await createPublishedRestaurantWithDish(browser, DISH);
+    const { owner, url, dishId, name } = await createPublishedRestaurantWithDish(browser, DISH);
     await owner.goto(`${url}/platos`);
     await expect(owner.getByText("Plato oculto por una incidencia reportada")).toHaveCount(0);
 
@@ -69,8 +69,17 @@ test.describe("avisos de errores en el panel del restaurante", () => {
     await expect(dishRow(owner)).toContainText("Plato oculto por una incidencia reportada");
     await expect(owner.getByRole("button", { name: /mostrar/i })).toHaveCount(0);
 
+    // La vista previa es «la carta tal como la ven los clientes»: sin el plato oculto.
+    await owner.goto(`${url}/vista-previa`);
+    // Primero se espera a que la carta esté pintada: contar cero antes sería vacío.
+    await expect(owner.getByRole("heading", { level: 1, name })).toBeVisible();
+    await expect(owner.getByRole("heading", { name: DISH })).toHaveCount(0);
+    await owner.goto(`${url}/platos`);
+
     await setDishHiddenAsAdmin(dishId, false);
-    await owner.reload();
+    await owner.goto(`${url}/vista-previa`);
+    await expect(owner.getByRole("heading", { name: DISH })).toBeVisible();
+    await owner.goto(`${url}/platos`);
     await expect(owner.getByText("Plato oculto por una incidencia reportada")).toHaveCount(0);
   });
 

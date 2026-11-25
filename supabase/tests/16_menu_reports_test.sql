@@ -1,7 +1,7 @@
 -- Reportes de errores en la carta, aviso anónimo al restaurante y plato oculto.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(40);
+select plan(41);
 
 -- O dueño (restaurante R público y verificado), P otro dueño, C1 y C2 comensales, X admin.
 insert into auth.users (id, raw_user_meta_data) values
@@ -181,6 +181,15 @@ select throws_ok(
   $$ select public.admin_set_dish_hidden('11111111-1111-1111-1111-111111111111', true) $$,
   'P0002', null, 'Un plato que no existe da P0002');
 
+-- El dueño no puede saltarse el ocultado borrando el plato y volviéndolo a crear.
+set local request.jwt.claims = '{"sub": "0a000000-1600-0000-0000-000000000000", "role": "authenticated"}';
+delete from public.dishes where id = 'd1000000-1600-0000-0000-000000000000';
+reset role;
+select is(
+  (select count(*)::int from public.dishes where id = 'd1000000-1600-0000-0000-000000000000'),
+  1, 'El dueño no puede borrar un plato oculto por el admin');
+set local role authenticated;
+set local request.jwt.claims = '{"sub": "ee000000-1600-0000-0000-000000000000", "role": "authenticated", "aal": "aal2"}';
 reset role;
 set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';

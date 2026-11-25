@@ -58,10 +58,12 @@ test.describe("historial de cambios de la carta", () => {
     await expect(editor.getByRole("status").first()).toHaveText("Alérgenos guardados.");
 
     await page.goto(`${url}/historial`);
-    const allergenEntries = history(page).getByRole("listitem").filter({ hasText: "Alérgeno" });
+    const allergenEntries = history(page)
+      .getByRole("listitem")
+      .filter({ hasText: /alérgeno/i });
     await expect(allergenEntries).toHaveCount(1);
     await expect(allergenEntries.first()).toContainText(
-      "Alérgeno «Cereales con gluten» declarado: Contiene",
+      "Tarta: alérgeno «Cereales con gluten» declarado: Contiene",
     );
   });
 

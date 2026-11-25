@@ -21,6 +21,14 @@ create type public.report_status as enum ('open', 'resolved', 'dismissed');
 -- ---------------------------------------------------------------------------
 alter table public.dishes add column hidden_by_admin boolean not null default false;
 
+-- Un plato oculto por el admin no se puede borrar: si no, el dueño podría borrarlo y
+-- volver a crearlo, y reaparecería en la carta pública sin que el admin lo revise.
+-- El borrado en cascada del restaurante o de la cuenta no pasa por esta política.
+drop policy "dishes: el propietario borra platos de sus restaurantes" on public.dishes;
+create policy "dishes: el propietario borra platos visibles de sus restaurantes"
+  on public.dishes for delete to authenticated
+  using ((select private.owns_restaurant(restaurant_id)) and not hidden_by_admin);
+
 create or replace view public.public_dishes
 with (security_invoker = false, security_barrier = true)
 as

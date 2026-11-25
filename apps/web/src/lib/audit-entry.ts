@@ -42,18 +42,19 @@ export function describeAuditEntry(row: MenuAuditRow, t: Messages): AuditEntryTe
     const allergen = isAllergen(row.allergen) ? ALLERGEN_LABELS.es[row.allergen] : t.audit.noValue;
     if (row.action === "create") {
       return {
-        title: t.audit.allergenCreated(allergen, levelLabel(newValue.level, t)),
+        title: t.audit.allergenCreated(dishName, allergen, levelLabel(newValue.level, t)),
         changes: [],
       };
     }
     if (row.action === "delete") {
       return {
-        title: t.audit.allergenDeleted(allergen, levelLabel(oldValue.level, t)),
+        title: t.audit.allergenDeleted(dishName, allergen, levelLabel(oldValue.level, t)),
         changes: [],
       };
     }
     return {
       title: t.audit.allergenChanged(
+        dishName,
         allergen,
         levelLabel(oldValue.level, t),
         levelLabel(newValue.level, t),
