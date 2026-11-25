@@ -56,8 +56,8 @@ Especificación completa en `ESPECIFICACION.md`. Léela antes de empezar cualqui
 - `pnpm install`: instalar dependencias
 - `pnpm dev:web`: arrancar la web
 - `pnpm dev:mobile`: arrancar Expo
-- `pnpm test`: ejecutar tests (en `packages/core` exige cobertura del 100 % en `src/filter`, `src/allergens`, `src/menu`, `src/products` y `src/menu-import`)
-- `pnpm test:mutation`: mutation testing con Stryker sobre `src/filter`, `src/allergens`, `src/menu`, `src/products` y `src/menu-import` (umbral 100 %). Ejecutarlo tras cualquier cambio en esas carpetas. `src/allergens/icons.ts` se excluye: son datos de dibujo decorativos, no lógica.
+- `pnpm test`: ejecutar tests (en `packages/core` exige cobertura del 100 % en `src/filter`, `src/allergens`, `src/menu`, `src/products`, `src/menu-import` y `src/reports`)
+- `pnpm test:mutation`: mutation testing con Stryker sobre `src/filter`, `src/allergens`, `src/menu`, `src/products`, `src/menu-import` y `src/reports` (umbral 100 %). Ejecutarlo tras cualquier cambio en esas carpetas. `src/allergens/icons.ts` se excluye: son datos de dibujo decorativos, no lógica.
 - `pnpm lint`: revisar código
 - `pnpm db:start` / `pnpm db:stop`: arrancar/parar Supabase local (requiere Docker Desktop abierto)
 - `pnpm db:reset`: recrear la BD local aplicando migraciones y `supabase/seed.sql`

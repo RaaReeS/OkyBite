@@ -14,6 +14,7 @@ export default defineConfig({
         "src/menu/**": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "src/products/**": { statements: 100, branches: 100, functions: 100, lines: 100 },
         "src/menu-import/**": { statements: 100, branches: 100, functions: 100, lines: 100 },
+        "src/reports/**": { statements: 100, branches: 100, functions: 100, lines: 100 },
       },
     },
   },

@@ -11,6 +11,7 @@
     "src/menu/**/*.ts",
     "src/products/**/*.ts",
     "src/menu-import/**/*.ts",
+    "src/reports/**/*.ts",
     "!src/**/*.test.ts",
     "!src/allergens/icons.ts"
   ],
