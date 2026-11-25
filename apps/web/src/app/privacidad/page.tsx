@@ -72,13 +72,30 @@ export default function PrivacyPage() {
         quién.
       </p>
 
+      <h2>Avisos de errores en una carta</h2>
+      <p>
+        Si avisas de un error en un plato o en una carta, guardamos tu aviso asociado a tu cuenta:
+        el motivo y, si lo escribes, un texto libre (no incluyas datos de salud). El equipo de
+        SafeBite ve el motivo y el texto, pero no quién avisó. El restaurante solo recibe un aviso
+        anónimo de los errores graves (alérgenos), sin tu identidad ni tu texto. Si borras tu
+        cuenta, el aviso se conserva sin tu identidad y su texto se borra.
+      </p>
+
+      <h2>Historial de cambios de la carta</h2>
+      <p>
+        Los restaurantes disponen de un registro de los cambios de su carta (quién la modificó,
+        cuándo y cómo era antes). Es una prueba ante posibles disputas, no se puede editar ni
+        borrar, y se conserva hasta 3 años.
+      </p>
+
       <h2>Dónde se guardan</h2>
       <p>En servidores de la Unión Europea.</p>
 
       <h2>Tus derechos</h2>
       <p>
-        Puedes acceder a tus datos, rectificarlos y pedir que se supriman. Al borrar tu cuenta se
-        eliminan también tu perfil y tus datos asociados.
+        Puedes acceder a tus datos, rectificarlos y pedir que se supriman. Desde «Mi cuenta» (en la
+        web y en la app) puedes descargar una copia de todos tus datos en un archivo JSON, hasta
+        tres veces al día. Al borrar tu cuenta se eliminan también tu perfil y tus datos asociados.
       </p>
     </LegalPage>
   );
