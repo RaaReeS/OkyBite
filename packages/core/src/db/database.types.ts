@@ -66,6 +66,7 @@ export type Database = {
           category: string | null;
           created_at: string;
           description: string | null;
+          hidden_by_admin: boolean;
           id: string;
           ingredients: string | null;
           is_active: boolean;
@@ -81,6 +82,7 @@ export type Database = {
           category?: string | null;
           created_at?: string;
           description?: string | null;
+          hidden_by_admin?: boolean;
           id?: string;
           ingredients?: string | null;
           is_active?: boolean;
@@ -95,6 +97,7 @@ export type Database = {
           category?: string | null;
           created_at?: string;
           description?: string | null;
+          hidden_by_admin?: boolean;
           id?: string;
           ingredients?: string | null;
           is_active?: boolean;
@@ -257,6 +260,79 @@ export type Database = {
           },
           {
             foreignKeyName: "menu_imports_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "restaurants";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      menu_reports: {
+        Row: {
+          created_at: string;
+          details: string | null;
+          dish_id: string | null;
+          handled_at: string | null;
+          id: string;
+          reason: Database["public"]["Enums"]["report_reason"];
+          reporter_id: string | null;
+          restaurant_id: string;
+          status: Database["public"]["Enums"]["report_status"];
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          details?: string | null;
+          dish_id?: string | null;
+          handled_at?: string | null;
+          id?: string;
+          reason: Database["public"]["Enums"]["report_reason"];
+          reporter_id?: string | null;
+          restaurant_id: string;
+          status?: Database["public"]["Enums"]["report_status"];
+        };
+        Update: {
+          created_at?: string;
+          details?: string | null;
+          dish_id?: string | null;
+          handled_at?: string | null;
+          id?: string;
+          reason?: Database["public"]["Enums"]["report_reason"];
+          reporter_id?: string | null;
+          restaurant_id?: string;
+          status?: Database["public"]["Enums"]["report_status"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "menu_reports_dish_id_fkey";
+            columns: ["dish_id"];
+            isOneToOne: false;
+            referencedRelation: "dishes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_dish_id_fkey";
+            columns: ["dish_id"];
+            isOneToOne: false;
+            referencedRelation: "public_dishes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_reporter_id_fkey";
+            columns: ["reporter_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "public_restaurants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_restaurant_id_fkey";
             columns: ["restaurant_id"];
             isOneToOne: false;
             referencedRelation: "restaurants";
@@ -519,6 +595,46 @@ export type Database = {
         };
         Relationships: [];
       };
+      restaurant_report_notices: {
+        Row: {
+          dish_id: string | null;
+          last_reported_at: string | null;
+          open_count: number | null;
+          reason: Database["public"]["Enums"]["report_reason"];
+          restaurant_id: string;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "menu_reports_dish_id_fkey";
+            columns: ["dish_id"];
+            isOneToOne: false;
+            referencedRelation: "dishes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_dish_id_fkey";
+            columns: ["dish_id"];
+            isOneToOne: false;
+            referencedRelation: "public_dishes";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "public_restaurants";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "menu_reports_restaurant_id_fkey";
+            columns: ["restaurant_id"];
+            isOneToOne: false;
+            referencedRelation: "restaurants";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       add_family_member: {
@@ -526,6 +642,22 @@ export type Database = {
         Returns: string;
       };
       admin_has_second_factor: { Args: Record<PropertyKey, never>; Returns: boolean };
+      admin_list_reports: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          city: string;
+          created_at: string;
+          details: string;
+          dish_hidden: boolean;
+          dish_id: string;
+          dish_name: string;
+          reason: Database["public"]["Enums"]["report_reason"];
+          report_id: string;
+          restaurant_id: string;
+          restaurant_name: string;
+          status: Database["public"]["Enums"]["report_status"];
+        }[];
+      };
       admin_list_restaurants: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -563,6 +695,11 @@ export type Database = {
         Args: { new_plan: Database["public"]["Enums"]["account_plan"]; target_email: string };
         Returns: undefined;
       };
+      admin_set_dish_hidden: { Args: { p_dish_id: string; p_hidden: boolean }; Returns: undefined };
+      admin_set_report_status: {
+        Args: { p_report_id: string; p_status: Database["public"]["Enums"]["report_status"] };
+        Returns: undefined;
+      };
       admin_set_request_status: {
         Args: {
           new_status: Database["public"]["Enums"]["restaurant_request_status"];
@@ -581,6 +718,15 @@ export type Database = {
       };
       admin_verify_email_code: { Args: { code: string }; Returns: string };
       complete_menu_import: { Args: { p_import_id: string }; Returns: undefined };
+      create_menu_report: {
+        Args: {
+          p_details?: string;
+          p_dish_id: string;
+          p_reason: Database["public"]["Enums"]["report_reason"];
+          p_restaurant_id: string;
+        };
+        Returns: string;
+      };
       delete_own_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       family_member_limit: { Args: Record<PropertyKey, never>; Returns: number };
       register_menu_import: { Args: { p_restaurant_id: string }; Returns: string };
@@ -615,6 +761,9 @@ export type Database = {
         | "lupin"
         | "molluscs";
       allergen_level: "contains" | "may_contain" | "free_from";
+      report_reason:
+        "missing_allergen" | "wrong_allergen_level" | "dish_not_served" | "wrong_info" | "other";
+      report_status: "open" | "resolved" | "dismissed";
       restaurant_request_status: "pending" | "added";
       restaurant_verification_status: "pending" | "verified" | "rejected";
       user_role: "diner" | "restaurant_owner" | "admin";
@@ -750,6 +899,14 @@ export const Constants = {
         "molluscs",
       ],
       allergen_level: ["contains", "may_contain", "free_from"],
+      report_reason: [
+        "missing_allergen",
+        "wrong_allergen_level",
+        "dish_not_served",
+        "wrong_info",
+        "other",
+      ],
+      report_status: ["open", "resolved", "dismissed"],
       restaurant_request_status: ["pending", "added"],
       restaurant_verification_status: ["pending", "verified", "rejected"],
       user_role: ["diner", "restaurant_owner", "admin"],
