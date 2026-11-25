@@ -39,7 +39,7 @@ test-results/
 
 # Stryker (mutation testing)
 .stryker-tmp/
-reports/
+/packages/core/reports/
 
 # Worker de MapLibre copiado al compilar (apps/web/scripts/copy-maplibre-worker.mjs)
 apps/web/public/vendor/
