@@ -143,8 +143,10 @@ select throws_ok($$ select * from public.admin_list_reports() $$, '42501', null,
   'El admin sin segundo paso (aal1) tampoco puede');
 
 set local request.jwt.claims = '{"sub": "ee000000-1600-0000-0000-000000000000", "role": "authenticated", "aal": "aal2"}';
-select is((select count(*)::int from public.admin_list_reports()), 7,
-  'El admin con segundo paso ve todos los avisos (7)');
+select is(
+  (select count(*)::int from public.admin_list_reports()
+    where restaurant_id = 'aa000000-1600-0000-0000-000000000000'),
+  7, 'El admin con segundo paso ve todos los avisos del restaurante (7)');
 select is(
   (select count(*)::int from pg_proc
     where proname = 'admin_list_reports' and 'reporter_id' = any (proargnames)),
