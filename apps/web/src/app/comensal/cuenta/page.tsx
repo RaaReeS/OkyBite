@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { DataExportSection } from "@/components/data-export-section";
 import { Alert } from "@/components/ui/alert";
 import { getMessages } from "@/i18n";
 import { requireDiner } from "@/lib/auth";
@@ -41,6 +42,8 @@ export default async function DinerAccountPage({ searchParams }: PageProps<"/com
           </div>
         )}
       </section>
+
+      <DataExportSection />
 
       <section className="flex flex-col gap-3 rounded-2xl bg-card p-5 shadow-card ring-1 ring-danger/30">
         <h2 className="text-lg font-semibold">{t.diner.account.deleteTitle}</h2>

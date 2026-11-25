@@ -32,6 +32,7 @@ export const config = {
     "/panel/:path*",
     "/admin/:path*",
     "/comensal/:path*",
+    "/mis-datos",
     "/login",
     "/registro",
     "/recuperar",

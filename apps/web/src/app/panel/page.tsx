@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DataExportSection } from "@/components/data-export-section";
 import { PublishedBadge } from "@/components/status-badge";
 import { VerificationBadge } from "@/components/verification-status";
 import { ButtonLink } from "@/components/ui/button";
@@ -45,6 +46,7 @@ export default async function PanelPage() {
           ))}
         </ul>
       )}
+      <DataExportSection />
     </>
   );
 }

@@ -319,6 +319,15 @@ export const es = {
       cancel: "Cancelar",
     },
   },
+  dataExport: {
+    title: "Mis datos",
+    description:
+      "Descarga una copia de los datos que SafeBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
+    download: "Descargar mis datos",
+    tooMany: "Has descargado tus datos demasiadas veces hoy. Inténtalo de nuevo mañana.",
+    unauthorized: "Inicia sesión para descargar tus datos.",
+    failed: "No hemos podido preparar tus datos. Inténtalo de nuevo más tarde.",
+  },
   family: {
     title: "Mi familia",
     description:
