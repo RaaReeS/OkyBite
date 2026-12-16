@@ -9,7 +9,7 @@ create table private.data_exports (
 create index data_exports_user_created_idx on private.data_exports (user_id, created_at);
 
 -- ---------------------------------------------------------------------------
--- export_my_data: todo lo que SafeBite guarda de quien la ejecuta, en JSON.
+-- export_my_data: todo lo que OkyBite guarda de quien la ejecuta, en JSON.
 -- Sin parámetros a propósito: nunca exporta a otro usuario. Los familiares salen
 -- solo para su titular. El texto libre de los avisos es del propio autor.
 -- ---------------------------------------------------------------------------

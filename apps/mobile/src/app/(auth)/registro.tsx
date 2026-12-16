@@ -1,4 +1,4 @@
-import { signUpSchema } from "@safebite/core";
+import { signUpSchema } from "@okybite/core";
 import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { Linking, View } from "react-native";

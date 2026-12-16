@@ -1,6 +1,6 @@
 "use server";
 
-import { restaurantSchema } from "@safebite/core";
+import { restaurantSchema } from "@okybite/core";
 import { refresh } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { getMessages } from "@/i18n";

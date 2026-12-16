@@ -59,7 +59,7 @@ test.describe("apariencia de la web", () => {
   });
 
   test("un valor guardado desconocido se ignora", async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("safebite.appearance", "morado"));
+    await page.addInitScript(() => localStorage.setItem("okybite.appearance", "morado"));
     await page.goto("/login");
     await expect(page.locator("html")).not.toHaveAttribute("data-theme");
     await expect(page.getByRole("button", { name: "Apariencia: Automático" })).toBeVisible();

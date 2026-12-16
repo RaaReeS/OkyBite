@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getMessages } from "@/i18n";
 import { RegisterForm } from "./register-form";
 
-export const metadata: Metadata = { title: "Crear cuenta · SafeBite" };
+export const metadata: Metadata = { title: "Crear cuenta · OkyBite" };
 
 export default function RegisterPage() {
   const t = getMessages();

@@ -138,13 +138,13 @@ describe("mi cuenta", () => {
     await renderSignedIn("/cuenta");
     await screen.findByRole("button", { name: "Borrar mi cuenta" });
 
-    await AsyncStorage.setItem(`safebite.product-history.${USER_ID}`, "[]");
+    await AsyncStorage.setItem(`okybite.product-history.${USER_ID}`, "[]");
     confirmNextAlert();
     await press("Borrar mi cuenta");
     await waitFor(() => expect(mockProfile.deleteMyAccount).toHaveBeenCalled());
     // También se borra el historial de productos guardado en el móvil.
     await waitFor(() =>
-      expect(AsyncStorage.removeItem).toHaveBeenCalledWith(`safebite.product-history.${USER_ID}`),
+      expect(AsyncStorage.removeItem).toHaveBeenCalledWith(`okybite.product-history.${USER_ID}`),
     );
     await act(async () => emitSession(null));
     expect(await screen.findByRole("button", { name: "Crear cuenta" })).toBeTruthy();

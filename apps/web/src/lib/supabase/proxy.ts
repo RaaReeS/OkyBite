@@ -1,4 +1,4 @@
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { env } from "@/env";

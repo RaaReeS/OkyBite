@@ -3,7 +3,7 @@ import {
   VALIDATION_MESSAGES,
   type Locale,
   type ValidationErrorCode,
-} from "@safebite/core";
+} from "@okybite/core";
 import { getMessages } from "@/i18n";
 
 type Issue = { path: PropertyKey[]; message: string };
@@ -12,7 +12,7 @@ function isValidationErrorCode(value: string): value is ValidationErrorCode {
   return (VALIDATION_ERROR_CODES as readonly string[]).includes(value);
 }
 
-/** Traduce los errores de un esquema de @safebite/core a textos por campo. */
+/** Traduce los errores de un esquema de @okybite/core a textos por campo. */
 export function toFieldErrors(issues: readonly Issue[], locale: Locale = "es") {
   const messages = VALIDATION_MESSAGES[locale];
   const fieldErrors: Record<string, string> = {};

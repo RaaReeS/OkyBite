@@ -1,5 +1,5 @@
 import "server-only";
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { connection } from "next/server";

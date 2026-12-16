@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { OFF_INGREDIENTS_COMPLETED, type OffProduct } from "@safebite/core";
+import { OFF_INGREDIENTS_COMPLETED, type OffProduct } from "@okybite/core";
 import {
   HISTORY_LIMIT,
   addToHistory,
@@ -9,7 +9,7 @@ import {
 } from "./product-history";
 
 const USER = "user-1";
-const KEY = `safebite.product-history.${USER}`;
+const KEY = `okybite.product-history.${USER}`;
 const NOW = new Date("2026-11-12T10:00:00Z");
 
 function product(code: string, overrides: Partial<OffProduct> = {}): OffProduct {

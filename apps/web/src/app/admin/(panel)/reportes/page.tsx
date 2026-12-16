@@ -1,4 +1,4 @@
-import { REPORT_REASON_LABELS } from "@safebite/core";
+import { REPORT_REASON_LABELS } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { getMessages } from "@/i18n";
 import { listReports, type AdminReport } from "@/lib/data/reports";
 import { setDishHidden, setReportStatus } from "./actions";
 
-export const metadata: Metadata = { title: "Avisos de errores · SafeBite" };
+export const metadata: Metadata = { title: "Avisos de errores · OkyBite" };
 
 type Filter = "pendientes" | "resueltos" | "todos";
 

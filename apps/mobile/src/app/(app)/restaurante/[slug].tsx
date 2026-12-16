@@ -9,7 +9,7 @@ import {
   formatCents,
   type Allergen,
   type EvaluatedDish,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/icon";

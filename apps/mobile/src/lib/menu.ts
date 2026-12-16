@@ -1,4 +1,4 @@
-import { groupDeclarationsByDish, isValidSlug, type AllergenDeclaration } from "@safebite/core";
+import { groupDeclarationsByDish, isValidSlug, type AllergenDeclaration } from "@okybite/core";
 import { supabase } from "./supabase";
 
 /**

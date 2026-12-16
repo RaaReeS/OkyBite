@@ -1,11 +1,6 @@
 "use server";
 
-import {
-  emailSchema,
-  newPasswordSchema,
-  signInSchema,
-  signUpSchema,
-} from "@safebite/core";
+import { emailSchema, newPasswordSchema, signInSchema, signUpSchema } from "@okybite/core";
 import { redirect } from "next/navigation";
 import { env } from "@/env";
 import { getMessages } from "@/i18n";

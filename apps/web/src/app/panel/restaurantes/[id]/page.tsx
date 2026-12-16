@@ -6,7 +6,7 @@ import { PublishedBadge } from "@/components/status-badge";
 import { VerificationBadge, VerificationNotice } from "@/components/verification-status";
 import { Button, ButtonLink, buttonClasses } from "@/components/ui/button";
 import { env } from "@/env";
-import { isValidCoordinates } from "@safebite/core";
+import { isValidCoordinates } from "@okybite/core";
 import { mapUrl } from "@/lib/geocoding";
 import type { MyRestaurant } from "@/lib/data/restaurants";
 import { getMessages } from "@/i18n";
@@ -14,7 +14,7 @@ import { getMyRestaurant } from "@/lib/data/restaurants";
 import { deleteRestaurant, setRestaurantPublished, updateRestaurant } from "../actions";
 import { RestaurantForm } from "../restaurant-form";
 
-export const metadata: Metadata = { title: "Restaurante · SafeBite" };
+export const metadata: Metadata = { title: "Restaurante · OkyBite" };
 
 export default async function RestaurantPage({ params }: PageProps<"/panel/restaurantes/[id]">) {
   const t = getMessages();

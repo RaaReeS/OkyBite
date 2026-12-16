@@ -1,4 +1,4 @@
-import { ALLERGEN_LABELS } from "@safebite/core";
+import { ALLERGEN_LABELS } from "@okybite/core";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";

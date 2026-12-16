@@ -3,7 +3,7 @@ import {
   evaluateAllergens,
   productDeclarations,
   type Allergen,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Stack, useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { Icon } from "@/components/icon";

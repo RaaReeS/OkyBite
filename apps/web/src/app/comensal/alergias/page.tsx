@@ -4,7 +4,7 @@ import { getMyHealthProfile } from "@/lib/data/health-profile";
 import { giveHealthConsent, saveMyAllergens } from "../actions";
 import { AllergiesForm, ConsentForm } from "./health-forms";
 
-export const metadata: Metadata = { title: "Mis alergias · SafeBite" };
+export const metadata: Metadata = { title: "Mis alergias · OkyBite" };
 
 export default async function AllergiesPage() {
   const t = getMessages();

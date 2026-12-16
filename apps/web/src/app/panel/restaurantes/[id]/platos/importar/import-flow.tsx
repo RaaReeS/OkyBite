@@ -7,7 +7,7 @@ import {
   parsePrice,
   type AllergenSuggestion,
   type ImportedDish,
-} from "@safebite/core";
+} from "@okybite/core";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { AllergenIcon } from "@/components/menu/allergen-icon";
 import { Alert } from "@/components/ui/alert";

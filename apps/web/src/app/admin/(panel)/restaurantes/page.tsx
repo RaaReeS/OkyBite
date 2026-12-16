@@ -12,7 +12,7 @@ import {
 import { rejectRestaurant, resetRestaurantVerification, verifyRestaurant } from "./actions";
 import { RejectButton } from "./reject-form";
 
-export const metadata: Metadata = { title: "Verificación de restaurantes · SafeBite" };
+export const metadata: Metadata = { title: "Verificación de restaurantes · OkyBite" };
 
 type Filter = "pendientes" | "rechazados" | "verificados" | "todos";
 

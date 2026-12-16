@@ -8,7 +8,7 @@ const SEED_OWNER_ID = "10000000-0000-0000-0000-000000000001";
 test.describe("carta pública por QR", () => {
   test("muestra la carta publicada sin registro, con el aviso obligatorio", async ({ page }) => {
     await page.goto(`/r/${SEED_SLUG}`);
-    await expect(page).toHaveTitle("Carta de La Huerta Demo · SafeBite");
+    await expect(page).toHaveTitle("Carta de La Huerta Demo · OkyBite");
     await expect(page.getByRole("heading", { level: 1, name: "La Huerta Demo" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Llamar/ })).toHaveAttribute(
       "href",
@@ -85,9 +85,9 @@ test.describe("botón de la app", () => {
     page,
   }) => {
     await page.goto(`/r/${SEED_SLUG}`);
-    await page.getByRole("link", { name: "Guarda tu perfil: descarga SafeBite" }).click();
+    await page.getByRole("link", { name: "Guarda tu perfil: descarga OkyBite" }).click();
     await expect(page).toHaveURL(/\/app$/);
-    await expect(page.getByRole("heading", { name: "SafeBite para tu móvil" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "OkyBite para tu móvil" })).toBeVisible();
     await expect(page.getByText("Próximamente en Android e iOS.")).toBeVisible();
 
     await page.getByRole("button", { name: "Volver" }).click();

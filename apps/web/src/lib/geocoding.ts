@@ -1,5 +1,5 @@
 import "server-only";
-import { pickGeocodeMatch, type Coordinates } from "@safebite/core";
+import { pickGeocodeMatch, type Coordinates } from "@okybite/core";
 import { env } from "@/env";
 
 /**
@@ -37,7 +37,7 @@ async function nominatim(params: Record<string, string>): Promise<unknown> {
   url.searchParams.set("accept-language", "es");
   for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
   const response = await fetch(url, {
-    headers: { "User-Agent": `SafeBite/0.1 (+${env.siteUrl})` },
+    headers: { "User-Agent": `OkyBite/0.1 (+${env.siteUrl})` },
     signal: AbortSignal.timeout(5000),
     cache: "no-store",
   });

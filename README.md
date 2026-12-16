@@ -1,6 +1,6 @@
-# SafeBite
+# OkyBite
 
-> **Proyecto en desarrollo.** Las funciones, el diseño y el propio nombre («SafeBite» es provisional) pueden cambiar. Todavía no está listo para un uso real.
+> **Proyecto en desarrollo.** Las funciones, el diseño y el propio nombre («OkyBite» es provisional) pueden cambiar. Todavía no está listo para un uso real.
 
 Plataforma para personas con alergias, intolerancias y dietas específicas que quieren comer fuera de casa y comprar alimentos con más tranquilidad.
 
@@ -38,7 +38,7 @@ Cada app necesita su archivo `.env.local` (las variables están en `.env.example
 
 ## Licencia
 
-El código de SafeBite es **visible, pero no es de código abierto**. Se publica con la licencia [PolyForm Noncommercial 1.0.0](LICENSE.md):
+El código de OkyBite es **visible, pero no es de código abierto**. Se publica con la licencia [PolyForm Noncommercial 1.0.0](LICENSE.md):
 
 - **Se permite** leerlo, estudiarlo, probarlo y usarlo con fines **no comerciales**.
 - **No se permite** ningún uso comercial (por ejemplo, ofrecerlo como servicio o integrarlo en un producto de pago) sin un permiso expreso del autor.

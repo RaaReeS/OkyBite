@@ -1,4 +1,4 @@
-import { ALLERGENS, REPORT_REASON_LABELS, formatCents } from "@safebite/core";
+import { ALLERGENS, REPORT_REASON_LABELS, formatCents } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Alert } from "@/components/ui/alert";
@@ -8,7 +8,7 @@ import { declaredCount, listMyDishes, suggestionsOf } from "@/lib/data/dishes";
 import { listReportNotices } from "@/lib/data/reports";
 import { moveDish } from "./actions";
 
-export const metadata: Metadata = { title: "Platos · SafeBite" };
+export const metadata: Metadata = { title: "Platos · OkyBite" };
 
 export default async function DishesPage({
   params,

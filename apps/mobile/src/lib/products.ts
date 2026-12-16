@@ -1,4 +1,4 @@
-import { OFF_PRODUCT_FIELDS, parseOffResponse, type OffLookup } from "@safebite/core";
+import { OFF_PRODUCT_FIELDS, parseOffResponse, type OffLookup } from "@okybite/core";
 
 /**
  * Consulta de productos en Open Food Facts (OFF), directamente desde el móvil.
@@ -7,7 +7,7 @@ import { OFF_PRODUCT_FIELDS, parseOffResponse, type OffLookup } from "@safebite/
  */
 
 export const OFF_API_BASE = "https://world.openfoodfacts.org/api/v2/product";
-export const OFF_USER_AGENT = "SafeBite/1.0 (https://safebitee.vercel.app)";
+export const OFF_USER_AGENT = "OkyBite/1.0 (https://okybite.vercel.app)";
 export const LOOKUP_TIMEOUT_MS = 10_000;
 
 export type ProductLookup = OffLookup | { status: "unavailable" } | { status: "network_error" };

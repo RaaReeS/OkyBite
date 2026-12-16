@@ -2,7 +2,7 @@
 # https://supabase.com/docs/guides/local-development/cli/config
 # A string used to distinguish different Supabase projects on the same host. Defaults to the
 # working directory name when running `supabase init`.
-project_id = "safebite"
+project_id = "okybite"
 
 [api]
 enabled = true
@@ -252,11 +252,11 @@ otp_expiry = 3600
 # Plantillas en español. Los enlaces usan token_hash para que funcionen aunque
 # se abran en otro navegador o dispositivo (ver apps/web/src/app/auth/confirmar).
 [auth.email.template.confirmation]
-subject = "Confirma tu cuenta de SafeBite"
+subject = "Confirma tu cuenta de OkyBite"
 content_path = "./supabase/templates/confirmacion.html"
 
 [auth.email.template.recovery]
-subject = "Restablece tu contraseña de SafeBite"
+subject = "Restablece tu contraseña de OkyBite"
 content_path = "./supabase/templates/recuperacion.html"
 
 # Uncomment to customize email template
@@ -449,8 +449,8 @@ enabled = true
 project_id = "alccfbdpkpvwajvpjxqb"
 
 [remotes.production.auth]
-site_url = "https://safebitee.vercel.app"
-additional_redirect_urls = ["https://safebitee.vercel.app/**"]
+site_url = "https://okybite.vercel.app"
+additional_redirect_urls = ["https://okybite.vercel.app/**"]
 
 [remotes.production.auth.email]
 # En local es 1 s para los tests; en producción, 1 min entre reenvíos de emails.

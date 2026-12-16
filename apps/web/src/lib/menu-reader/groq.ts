@@ -1,5 +1,5 @@
 import "server-only";
-import { ALLERGENS, extractMenuJson } from "@safebite/core";
+import { ALLERGENS, extractMenuJson } from "@okybite/core";
 import { MenuReaderError } from "./errors";
 import { readPages, type MenuReader } from "./index";
 

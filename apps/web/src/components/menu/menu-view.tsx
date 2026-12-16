@@ -14,7 +14,7 @@ import {
   type Allergen,
   type EvaluatedDish,
   type FilterStatus,
-} from "@safebite/core";
+} from "@okybite/core";
 import Link from "next/link";
 import { Fragment, useId, useState } from "react";
 import { getMessages } from "@/i18n";
@@ -49,7 +49,7 @@ function sameAllergens(a: readonly Allergen[], b: readonly Allergen[]): boolean 
 /**
  * Carta de un restaurante. La comparten la carta pública por QR (/r/[slug]) y
  * la vista previa del panel. La evaluación de cada plato viene de
- * @safebite/core (buildMenu): aquí solo se presenta.
+ * @okybite/core (buildMenu): aquí solo se presenta.
  *
  * Privacidad: las alergias seleccionadas viven solo en el estado de este
  * componente. No se guardan (ni URL, ni almacenamiento local) ni se envían.

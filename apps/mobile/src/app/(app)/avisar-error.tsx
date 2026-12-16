@@ -4,7 +4,7 @@ import {
   REPORT_REASON_LABELS,
   validateReportDetails,
   type ReportReason,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, Pressable, Text, View } from "react-native";
@@ -21,7 +21,7 @@ import { fonts, makeStyles, radius, spacing, useTheme } from "@/theme";
 /**
  * «Avisar de un error» en un plato (o en toda la carta, sin dishId). El aviso no
  * lleva el perfil de alergias de quien lo envía y el texto libre solo lo ve el
- * equipo de SafeBite.
+ * equipo de OkyBite.
  */
 export default function ReportErrorScreen() {
   const styles = useStyles();

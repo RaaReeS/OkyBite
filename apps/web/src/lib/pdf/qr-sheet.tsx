@@ -1,5 +1,5 @@
 import "server-only";
-import { FILTER_DISCLAIMER, FILTER_SOURCE_NOTICE } from "@safebite/core";
+import { FILTER_DISCLAIMER, FILTER_SOURCE_NOTICE } from "@okybite/core";
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { getMessages } from "@/i18n";
 
@@ -36,7 +36,7 @@ export function QrSheet({ restaurantName, url, qrDataUrl }: QrSheetProps) {
   const t = getMessages();
 
   return (
-    <Document title={`${t.qr.title} · ${restaurantName}`} author="SafeBite" language="es">
+    <Document title={`${t.qr.title} · ${restaurantName}`} author="OkyBite" language="es">
       <Page size="A5" style={styles.page}>
         <Text style={styles.name}>{restaurantName}</Text>
         <Text style={styles.heading}>{t.qr.pdfHeading}</Text>

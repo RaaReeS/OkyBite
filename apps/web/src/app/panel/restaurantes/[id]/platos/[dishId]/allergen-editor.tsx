@@ -8,7 +8,7 @@ import {
   type Allergen,
   type AllergenLevel,
   type AllergenSuggestion,
-} from "@safebite/core";
+} from "@okybite/core";
 import { useActionState, useRef, useState } from "react";
 import { FormStatus } from "@/components/form-status";
 import { Alert } from "@/components/ui/alert";

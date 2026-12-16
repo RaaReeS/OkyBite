@@ -43,17 +43,19 @@
 ### Task 1: Motivos de reporte en `core`
 
 **Files:**
+
 - Create: `packages/core/src/reports/reasons.ts`, `packages/core/src/reports/reasons.test.ts`
 - Modify: `packages/core/src/index.ts`, `packages/core/vitest.config.ts`, `packages/core/stryker.config.json`, `CLAUDE.md` (lista de carpetas con 100 %)
 
 **Interfaces:**
+
 - Produces: `REPORT_REASONS` (`readonly ["missing_allergen","wrong_allergen_level","dish_not_served","wrong_info","other"]`), `type ReportReason`, `isReportReason(v: unknown): v is ReportReason`, `GRAVE_REPORT_REASONS` (`missing_allergen`, `wrong_allergen_level`), `isGraveReportReason(r: ReportReason): boolean`, `REPORT_REASON_LABELS: Record<ReportReason, string>`, `REPORT_DETAILS_MAX = 500`, `validateReportDetails(raw: string | null | undefined): { ok: true; value: string | null } | { ok: false }` (recorta; vacío → `null`; > 500 → `ok: false`).
 
 - [ ] **Step 1: Tests** en `reasons.test.ts`: `isReportReason("other")` true y `"gluten"`/`42`/`null` false; `isGraveReportReason` true solo para los dos graves; todas las claves de `REPORT_REASON_LABELS` existen y ninguna etiqueta contiene «garantiz» ni «100 %»; `validateReportDetails("  hola ")` → `{ok:true,value:"hola"}`; `"   "`, `""`, `null`, `undefined` → `{ok:true,value:null}`; 500 caracteres ok, 501 `{ok:false}`; un texto de 500 caracteres con espacios alrededor se recorta antes de contar.
-- [ ] **Step 2:** `pnpm --filter @safebite/core test` → falla (módulo inexistente).
+- [ ] **Step 2:** `pnpm --filter @okybite/core test` → falla (módulo inexistente).
 - [ ] **Step 3:** Implementar `reasons.ts` con las firmas de Interfaces; exportar desde `index.ts`.
 - [ ] **Step 4:** Añadir `"src/reports/**"` a `coverage.thresholds` (100 %) y a `mutate` de Stryker; actualizar la lista de `pnpm test` / `pnpm test:mutation` en `CLAUDE.md`.
-- [ ] **Step 5:** `pnpm --filter @safebite/core test` y `pnpm test:mutation` → pasan, cobertura y mutación 100 %.
+- [ ] **Step 5:** `pnpm --filter @okybite/core test` y `pnpm test:mutation` → pasan, cobertura y mutación 100 %.
 - [ ] **Step 6:** Commit `feat(core): motivos de reporte y validación del texto`.
 
 ---
@@ -61,10 +63,12 @@
 ### Task 2: Auditoría de cambios en la carta (base de datos)
 
 **Files:**
+
 - Create: `supabase/migrations/20261125090000_menu_audit_log.sql`, `supabase/tests/15_menu_audit_log_test.sql`
 - Modify: `packages/core/src/db/database.types.ts` (con `pnpm db:types`)
 
 **Interfaces:**
+
 - Produces: tabla `public.menu_audit_log(id uuid pk, restaurant_id uuid, restaurant_name text, dish_id uuid, dish_name text, actor_id uuid, actor_kind text check in ('owner','admin','system'), action text check in ('create','update','delete'), field text check in ('dish','allergen'), allergen public.allergen null, old_value jsonb, new_value jsonb, created_at timestamptz default now())`. Sin claves foráneas. Índice `(restaurant_id, created_at desc)`. `private.purge_menu_audit_log() returns void` (borra filas de más de 3 años).
 - `set_dish_allergens(target_dish_id uuid, declarations jsonb)` conserva firma, errores (`22023`, `22P02`, `23502`, `23505`, `42501`) y atomicidad, pero **solo toca las filas que cambian**.
 
@@ -79,10 +83,12 @@
 ### Task 3: Reportes de errores (base de datos)
 
 **Files:**
+
 - Create: `supabase/migrations/20261125100000_menu_reports.sql`, `supabase/tests/16_menu_reports_test.sql`
 - Modify: `packages/core/src/db/database.types.ts`
 
 **Interfaces:**
+
 - Produces: enums `report_reason` (los 5 valores de `REPORT_REASONS`) y `report_status` (`open`,`resolved`,`dismissed`); tabla `public.menu_reports(id, reporter_id uuid references profiles on delete set null, restaurant_id uuid references restaurants on delete cascade, dish_id uuid references dishes on delete set null, reason, details text check (char_length <= 500), status default 'open', created_at, handled_at)`; columna `dishes.hidden_by_admin boolean not null default false`; funciones `public.create_menu_report(p_restaurant_id uuid, p_dish_id uuid, p_reason public.report_reason, p_details text) returns uuid`, `public.admin_list_reports() returns table(report_id uuid, restaurant_id uuid, restaurant_name text, city text, dish_id uuid, dish_name text, reason public.report_reason, details text, status public.report_status, created_at timestamptz, dish_hidden boolean)` (sin `reporter_id`), `public.admin_set_report_status(p_report_id uuid, p_status public.report_status) returns void`, `public.admin_set_dish_hidden(p_dish_id uuid, p_hidden boolean) returns void`; vista `public.restaurant_report_notices(restaurant_id, dish_id, reason, open_count, last_reported_at)`.
 - Consumes: `private.require_admin()`, `private.owns_restaurant(uuid)`.
 
@@ -97,10 +103,12 @@
 ### Task 4: Exportar mis datos y borrado de cuenta (base de datos)
 
 **Files:**
+
 - Create: `supabase/migrations/20261125110000_export_my_data.sql`, `supabase/tests/17_export_my_data_test.sql`
 - Modify: `packages/core/src/db/database.types.ts`
 
 **Interfaces:**
+
 - Produces: `public.export_my_data() returns jsonb` con claves `exported_at, account{email,role,display_name,plan,terms_accepted_at,created_at}, allergens[], family_members[{name,created_at,allergens[]}], restaurant_requests[], reports[{restaurant,dish,reason,details,status,created_at}], restaurants[{…,dishes[{…,declarations[]}]}]` (la última solo para dueños); tabla `private.data_exports(user_id, created_at)`.
 - Modifica `public.delete_own_account()`: antes de borrar, pone `details = null` en los reportes del usuario y `actor_id = null` en `menu_audit_log`.
 
@@ -115,12 +123,14 @@
 ### Task 5: Exportar mis datos en la web
 
 **Files:**
+
 - Create: `apps/web/src/app/mis-datos/route.ts`, `apps/web/e2e/data-export.spec.ts`
 - Modify: `apps/web/src/app/comensal/cuenta/page.tsx`, `apps/web/src/app/panel/page.tsx`, `apps/web/src/i18n/es.ts`, `apps/web/src/proxy.ts` (si hay lista de rutas)
 
 **Interfaces:**
+
 - Consumes: `supabase.rpc("export_my_data")`.
-- Produces: `GET /mis-datos` → JSON con `Content-Disposition: attachment; filename="safebite-datos-AAAA-MM-DD.json"` y `Cache-Control: no-store`; 401 sin sesión; 429 con `SB429`.
+- Produces: `GET /mis-datos` → JSON con `Content-Disposition: attachment; filename="okybite-datos-AAAA-MM-DD.json"` y `Cache-Control: no-store`; 401 sin sesión; 429 con `SB429`.
 
 - [ ] **Step 1: Test e2e** (`data-export.spec.ts`): el comensal de prueba abre Cuenta, pulsa «Descargar mis datos» y el archivo contiene su email y no el del restaurante; sin sesión `/mis-datos` redirige o responde 401; el dueño de prueba ve el botón en `/panel` y su archivo incluye `restaurants`.
 - [ ] **Step 2:** `pnpm test:e2e -- data-export` → falla.
@@ -133,16 +143,18 @@
 ### Task 6: Exportar mis datos en la app
 
 **Files:**
+
 - Create: `apps/mobile/src/lib/export-data.ts`, `apps/mobile/src/lib/export-data.test.ts`
 - Modify: `apps/mobile/src/app/(app)/cuenta.tsx`, `apps/mobile/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Produces: `exportMyData(client): Promise<{ ok: true; json: string; fileName: string } | { ok: false; reason: "rate_limited" | "failed" }>`.
 
-- [ ] **Step 1: Test jest** (`export-data.test.ts`): éxito devuelve JSON con sangría de 2 espacios y `fileName` `safebite-datos-AAAA-MM-DD.json`; error con código `SB429` → `rate_limited`; cualquier otro error → `failed`.
-- [ ] **Step 2:** `pnpm --filter @safebite/mobile test -- export-data` → falla.
+- [ ] **Step 1: Test jest** (`export-data.test.ts`): éxito devuelve JSON con sangría de 2 espacios y `fileName` `okybite-datos-AAAA-MM-DD.json`; error con código `SB429` → `rate_limited`; cualquier otro error → `failed`.
+- [ ] **Step 2:** `pnpm --filter @okybite/mobile test -- export-data` → falla.
 - [ ] **Step 3:** Implementar `exportMyData` y un botón «Descargar mis datos» en `cuenta.tsx` que comparte el JSON con `Share.share` de React Native (sin dependencias nuevas). Mensajes de límite y de error en `es.ts`.
-- [ ] **Step 4:** Test de pantalla en `__tests__/` (pulsar el botón llama a la función y muestra el aviso de límite). `pnpm --filter @safebite/mobile test`, `pnpm lint`, `pnpm typecheck`.
+- [ ] **Step 4:** Test de pantalla en `__tests__/` (pulsar el botón llama a la función y muestra el aviso de límite). `pnpm --filter @okybite/mobile test`, `pnpm lint`, `pnpm typecheck`.
 - [ ] **Step 5:** Commit `feat(mobile): descargar mis datos`.
 
 ---
@@ -150,10 +162,12 @@
 ### Task 7: Historial de cambios en el panel
 
 **Files:**
+
 - Create: `apps/web/src/lib/data/audit-log.ts`, `apps/web/src/app/panel/restaurantes/[id]/historial/page.tsx`, `apps/web/e2e/menu-audit.spec.ts`
 - Modify: `apps/web/src/app/panel/restaurantes/[id]/page.tsx` (botón «Historial de cambios»), `apps/web/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Produces: `listMenuAudit(restaurantId: string, opts: { page: number; dishId?: string }): Promise<{ rows: MenuAuditRow[]; hasMore: boolean }>` (páginas de 25, más reciente primero; `requireRestaurantOwner` y comprobación de propiedad).
 
 - [ ] **Step 1: Test e2e:** el dueño edita el precio de un plato y en `/historial` aparece la fila con «precio», valor anterior y nuevo; guardar los alérgenos sin cambiarlos no añade filas; otro dueño recibe 404 en el historial ajeno; el historial no ofrece ningún botón de editar ni borrar.
@@ -167,10 +181,12 @@
 ### Task 8: Avisar de un error en la web (comensal)
 
 **Files:**
+
 - Create: `apps/web/src/lib/data/reports.ts`, `apps/web/src/components/menu/report-dish.tsx`, `apps/web/src/app/r/[slug]/report-actions.ts`, `apps/web/e2e/reports.spec.ts`
 - Modify: `apps/web/src/components/menu/menu-view.tsx`, `apps/web/src/app/r/[slug]/page.tsx`, `apps/web/src/app/comensal/restaurantes/…` (donde se muestre la carta), `apps/web/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Consumes: `REPORT_REASONS`, `isReportReason`, `validateReportDetails`, `REPORT_REASON_LABELS` (Tarea 1); RPC `create_menu_report`.
 - Produces: Server Action `reportDish(_prev: FormState, formData: FormData): Promise<FormState>` que valida `restaurantId`, `dishId` (ids), `reason` y `details`, exige sesión de comensal y traduce `SB429`, `SB409` y `P0002` a mensajes propios.
 
@@ -185,10 +201,12 @@
 ### Task 9: Gestión de reportes por el admin
 
 **Files:**
+
 - Create: `apps/web/src/app/admin/(panel)/reportes/page.tsx`, `apps/web/src/app/admin/(panel)/reportes/actions.ts`, `apps/web/e2e/admin-reports.spec.ts`
 - Modify: `apps/web/src/lib/data/reports.ts` (`listReports()`), `apps/web/src/app/admin/(panel)/layout.tsx` (enlace en la navegación), `apps/web/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Consumes: RPC `admin_list_reports`, `admin_set_report_status`, `admin_set_dish_hidden`.
 - Produces: Server Actions `setReportStatus(formData)` y `setDishHidden(formData)`, ambas con `requireAdmin()` y validación de ids.
 
@@ -203,10 +221,12 @@
 ### Task 10: Avisos al restaurante y plato oculto en el panel
 
 **Files:**
+
 - Create: `apps/web/e2e/report-notices.spec.ts`
 - Modify: `apps/web/src/lib/data/dishes.ts` (leer `hidden_by_admin`), `apps/web/src/lib/data/reports.ts` (`listReportNotices(restaurantId)`), `apps/web/src/app/panel/restaurantes/[id]/platos/page.tsx`, `apps/web/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Consumes: vista `restaurant_report_notices`, columna `dishes.hidden_by_admin`.
 
 - [ ] **Step 1: Test e2e:** tras un reporte grave, el dueño ve «1 persona ha avisado de un posible error en este plato» con el motivo y sin ningún dato del autor; un reporte de motivo leve no genera aviso; con el plato oculto ve «Plato oculto por una incidencia reportada» y no hay botón para mostrarlo; otro dueño no ve nada.
@@ -220,16 +240,18 @@
 ### Task 11: Avisar de un error en la app
 
 **Files:**
+
 - Create: `apps/mobile/src/lib/reports.ts`, `apps/mobile/src/lib/reports.test.ts`, `apps/mobile/src/app/(app)/avisar-error.tsx`, `apps/mobile/src/__tests__/avisar-error.test.tsx`
 - Modify: `apps/mobile/src/app/(app)/restaurante/[slug].tsx` (botón por plato), `apps/mobile/src/i18n/es.ts`
 
 **Interfaces:**
+
 - Produces: `createMenuReport(client, input: { restaurantId: string; dishId: string | null; reason: ReportReason; details: string | null }): Promise<{ ok: true } | { ok: false; reason: "rate_limited" | "duplicate" | "not_found" | "failed" }>` (`SB429`, `SB409`, `P0002`).
 
 - [ ] **Step 1: Test jest:** `createMenuReport` traduce cada código a su razón; la pantalla exige motivo, muestra «No incluyas datos de salud», recorta el texto con `validateReportDetails` y muestra la confirmación; las zonas táctiles miden al menos 44 pt.
-- [ ] **Step 2:** `pnpm --filter @safebite/mobile test -- reports avisar-error` → falla.
+- [ ] **Step 2:** `pnpm --filter @okybite/mobile test -- reports avisar-error` → falla.
 - [ ] **Step 3:** Implementar la lógica y la pantalla con `Screen`, `Button`, `Notice` y los estilos de `theme.tsx`; ruta en el `Stack` de `(app)`.
-- [ ] **Step 4:** `pnpm --filter @safebite/mobile test`, `pnpm lint`, `pnpm typecheck` → pasan.
+- [ ] **Step 4:** `pnpm --filter @okybite/mobile test`, `pnpm lint`, `pnpm typecheck` → pasan.
 - [ ] **Step 5:** Commit `feat(mobile): avisar de un error en un plato`.
 
 ---
@@ -237,6 +259,7 @@
 ### Task 12: Documentación legal y de proyecto
 
 **Files:**
+
 - Create: `docs/legal/registro-de-tratamientos.md`
 - Modify: `apps/web/src/app/privacidad/page.tsx`, `apps/web/src/app/terminos/page.tsx` (solo si menciona derechos), `CLAUDE.md`
 

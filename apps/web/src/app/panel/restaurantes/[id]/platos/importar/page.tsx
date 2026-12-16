@@ -4,7 +4,7 @@ import { getMessages } from "@/i18n";
 import { getMyRestaurant } from "@/lib/data/restaurants";
 import { ImportFlow } from "./import-flow";
 
-export const metadata: Metadata = { title: "Importar la carta · SafeBite" };
+export const metadata: Metadata = { title: "Importar la carta · OkyBite" };
 
 // La lectura de la carta (Server Action de esta página) puede tardar.
 export const maxDuration = 60;

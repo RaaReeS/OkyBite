@@ -1,5 +1,5 @@
 import "server-only";
-import { checkMenuUrl, isPublicAddress } from "@safebite/core";
+import { checkMenuUrl, isPublicAddress } from "@okybite/core";
 import { lookup, type LookupAddress } from "node:dns";
 import http from "node:http";
 import https from "node:https";
@@ -52,7 +52,7 @@ function get(url: URL, signal: AbortSignal): Promise<Response> {
         signal,
         timeout: TIMEOUT_MS,
         headers: {
-          "User-Agent": "SafeBite/1.0 (lector de cartas de restaurantes)",
+          "User-Agent": "OkyBite/1.0 (lector de cartas de restaurantes)",
           Accept: "text/html,application/xhtml+xml,application/pdf,image/*;q=0.8",
         },
       },

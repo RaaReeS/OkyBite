@@ -7,7 +7,7 @@ import { listMenuAudit } from "@/lib/data/audit-log";
 import { listMyDishes } from "@/lib/data/dishes";
 import { isUuid } from "@/lib/ids";
 
-export const metadata: Metadata = { title: "Historial de cambios · SafeBite" };
+export const metadata: Metadata = { title: "Historial de cambios · OkyBite" };
 
 const dateFormat = new Intl.DateTimeFormat("es-ES", {
   dateStyle: "medium",

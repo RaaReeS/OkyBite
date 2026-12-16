@@ -67,7 +67,7 @@ test.describe("verificación en dos pasos del administrador", () => {
     await expect(page.getByText(/menos seguro que la app de autenticación/)).toBeVisible();
     await page.getByRole("button", { name: "Enviarme un código" }).click();
     await expect(
-      page.getByText(/Te hemos enviado un código a admin-nuevo@safebite.test/),
+      page.getByText(/Te hemos enviado un código a admin-nuevo@okybite.test/),
     ).toBeVisible();
 
     const code = await getAdminEmailCode(SEED_NEW_ADMIN.email, before);

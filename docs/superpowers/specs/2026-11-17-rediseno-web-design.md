@@ -110,7 +110,7 @@ Los valores oscuros se ajustarán al comprobar el contraste.
 
 - Los valores exactos del modo oscuro, siempre que cumplan el contraste AA.
 - La distribución interior de cada página, siempre que use las piezas comunes.
-- El mapa: la ficha emergente de MapLibre (`.safebite-popup`) usará las variables para
+- El mapa: la ficha emergente de MapLibre (`.okybite-popup`) usará las variables para
   verse bien en los dos modos.
 
 ## Decisiones mías (revisables)

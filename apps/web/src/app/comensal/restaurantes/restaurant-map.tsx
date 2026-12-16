@@ -1,6 +1,6 @@
 "use client";
 
-import { isValidCoordinates, type Coordinates, type FilterStatus } from "@safebite/core";
+import { isValidCoordinates, type Coordinates, type FilterStatus } from "@okybite/core";
 import * as maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
@@ -96,7 +96,7 @@ export default function RestaurantMap({
       const popup = new maplibregl.Popup({
         offset: 14,
         closeButton: true,
-        className: "safebite-popup",
+        className: "okybite-popup",
       }).setHTML(
         `<strong>${escapeHtml(restaurant.name)}</strong><br>${escapeHtml(restaurant.city)}${status}<br><a href="${href}" style="color:#047857;font-weight:600">${escapeHtml(t.diner.search.openMenu)}</a>`,
       );
@@ -118,7 +118,7 @@ export default function RestaurantMap({
       })
         .setLngLat(here)
         .setPopup(
-          new maplibregl.Popup({ offset: 12, className: "safebite-popup" }).setText(
+          new maplibregl.Popup({ offset: 12, className: "okybite-popup" }).setText(
             t.diner.search.youAreHere,
           ),
         )

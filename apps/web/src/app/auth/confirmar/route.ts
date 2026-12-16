@@ -1,4 +1,4 @@
-import { safeRedirectPath } from "@safebite/core";
+import { safeRedirectPath } from "@okybite/core";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { destinationAfterEmailLink } from "@/lib/auth-destination";

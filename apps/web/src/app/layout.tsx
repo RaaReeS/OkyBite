@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SafeBite",
+  title: "OkyBite",
   description: "Cartas con información de alérgenos declarada por cada establecimiento.",
 };
 

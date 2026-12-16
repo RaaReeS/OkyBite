@@ -44,7 +44,7 @@ describe("Mi cuenta: descargar mis datos", () => {
   });
 
   it("comparte el JSON con la hoja nativa de compartir", async () => {
-    mockExport.mockResolvedValue({ ok: true, json: '{"a":1}', fileName: "safebite-datos-x.json" });
+    mockExport.mockResolvedValue({ ok: true, json: '{"a":1}', fileName: "okybite-datos-x.json" });
     const share = jest
       .spyOn(Share, "share")
       .mockResolvedValue({ action: "dismissedAction", activityType: undefined });
@@ -53,7 +53,7 @@ describe("Mi cuenta: descargar mis datos", () => {
     await pressDownload();
 
     await waitFor(() =>
-      expect(share).toHaveBeenCalledWith({ title: "safebite-datos-x.json", message: '{"a":1}' }),
+      expect(share).toHaveBeenCalledWith({ title: "okybite-datos-x.json", message: '{"a":1}' }),
     );
   });
 

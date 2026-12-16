@@ -3,9 +3,9 @@ import {
   ALLERGEN_ICON_STROKE_WIDTH,
   ALLERGEN_ICON_VIEWBOX,
   type Allergen,
-} from "@safebite/core";
+} from "@okybite/core";
 
-// Los dibujos viven en @safebite/core (los comparten web y app). Son
+// Los dibujos viven en @okybite/core (los comparten web y app). Son
 // decorativos: siempre se muestran junto al nombre del alérgeno.
 export function AllergenIcon({
   allergen,

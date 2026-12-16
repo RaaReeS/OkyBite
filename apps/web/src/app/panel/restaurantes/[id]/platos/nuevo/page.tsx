@@ -6,7 +6,7 @@ import { listMyCategories } from "@/lib/data/dishes";
 import { createDish } from "../actions";
 import { DishForm } from "../dish-form";
 
-export const metadata: Metadata = { title: "Nuevo plato · SafeBite" };
+export const metadata: Metadata = { title: "Nuevo plato · OkyBite" };
 
 export default async function NewDishPage({
   params,

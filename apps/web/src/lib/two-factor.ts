@@ -2,7 +2,7 @@
 export type TwoFactorState = {
   status: "idle" | "error";
   message?: string;
-  /** Alta en curso: el QR y la clave para añadir SafeBite a la app de autenticación. */
+  /** Alta en curso: el QR y la clave para añadir OkyBite a la app de autenticación. */
   enrollment?: { factorId: string; qrCode: string; secret: string };
   /** Código por email: ya se ha enviado y se espera que el admin lo escriba. */
   emailSent?: boolean;

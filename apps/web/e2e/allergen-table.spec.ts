@@ -13,7 +13,7 @@ test.describe("tabla de alérgenos imprimible", () => {
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("link", { name: "Descargar tabla de alérgenos (PDF)" }).click();
     const download = await downloadPromise;
-    expect(download.suggestedFilename()).toBe("safebite-alergenos-la-huerta-demo.pdf");
+    expect(download.suggestedFilename()).toBe("okybite-alergenos-la-huerta-demo.pdf");
 
     const response = await page.request.get(new URL(download.url()).pathname);
     expect(response.status()).toBe(200);

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getMessages } from "@/i18n";
 import { ForgotForm } from "./forgot-form";
 
-export const metadata: Metadata = { title: "Recuperar contraseña · SafeBite" };
+export const metadata: Metadata = { title: "Recuperar contraseña · OkyBite" };
 
 export default function ForgotPasswordPage() {
   const t = getMessages();

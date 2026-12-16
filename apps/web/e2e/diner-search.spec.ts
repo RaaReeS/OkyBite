@@ -140,7 +140,7 @@ test.describe("buscar restaurantes en la web (comensal)", () => {
       await openSearch(page);
       const map = page.getByRole("region", { name: "Mapa de restaurantes" });
       await map.getByRole("button", { name: "La Huerta Demo" }).click();
-      const popup = page.locator(".safebite-popup .maplibregl-popup-content");
+      const popup = page.locator(".okybite-popup .maplibregl-popup-content");
       await expect(popup).toContainText("La Huerta Demo");
       // --fg y --card del modo oscuro (contraste comprobado en theme.spec.ts).
       await expect(popup).toHaveCSS("color", "rgb(238, 242, 240)");

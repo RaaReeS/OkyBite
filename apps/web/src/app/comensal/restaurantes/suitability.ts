@@ -1,4 +1,4 @@
-import type { FilterStatus } from "@safebite/core";
+import type { FilterStatus } from "@okybite/core";
 
 /** Colores de los marcadores del mapa. El estado también va en texto, no solo en color. */
 export const SUITABILITY_STYLES: Record<

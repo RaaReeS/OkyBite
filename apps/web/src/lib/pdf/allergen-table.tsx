@@ -8,7 +8,7 @@ import {
   type Allergen,
   type AllergenLevel,
   type MenuDishInput,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Circle, Document, Page, Path, StyleSheet, Svg, Text, View } from "@react-pdf/renderer";
 import { getMessages } from "@/i18n";
 
@@ -154,11 +154,7 @@ export function AllergenTable({ restaurantName, dishes, generatedAt }: AllergenT
   }).format(generatedAt);
 
   return (
-    <Document
-      title={`${t.allergenTable.title} · ${restaurantName}`}
-      author="SafeBite"
-      language="es"
-    >
+    <Document title={`${t.allergenTable.title} · ${restaurantName}`} author="OkyBite" language="es">
       <Page size="A4" orientation="landscape" style={styles.page}>
         <Text style={styles.title}>{restaurantName}</Text>
         <Text style={styles.subtitle}>{t.allergenTable.title}</Text>

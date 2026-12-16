@@ -1,4 +1,4 @@
-import { emailSchema } from "@safebite/core";
+import { emailSchema } from "@okybite/core";
 import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";

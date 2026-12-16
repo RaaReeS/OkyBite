@@ -1,5 +1,5 @@
 import "server-only";
-import { safeRedirectPath } from "@safebite/core";
+import { safeRedirectPath } from "@okybite/core";
 import type { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Supabase = Awaited<ReturnType<typeof createSupabaseServerClient>>;

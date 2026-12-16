@@ -1,4 +1,4 @@
-import { FILTER_STATUS_LABELS, type FilterStatus } from "@safebite/core";
+import { FILTER_STATUS_LABELS, type FilterStatus } from "@okybite/core";
 
 /** Semáforo del filtro: color del tema más símbolo y texto (nunca solo color). */
 export const STATUS_STYLES: Record<FilterStatus, { symbol: string; className: string }> = {

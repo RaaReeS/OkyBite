@@ -16,7 +16,7 @@ test.describe("exportar mis datos", () => {
     await expect(page.getByText(/Este archivo contiene tus datos de salud/)).toBeVisible();
 
     const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
-    expect(download.suggestedFilename()).toMatch(/^safebite-datos-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(download.suggestedFilename()).toMatch(/^okybite-datos-\d{4}-\d{2}-\d{2}\.json$/);
   });
 
   test("la respuesta es un JSON sin caché con el email de la cuenta", async ({ page }) => {

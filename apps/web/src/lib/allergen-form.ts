@@ -1,4 +1,4 @@
-import type { Allergen } from "@safebite/core";
+import type { Allergen } from "@okybite/core";
 
 /** Valor del editor para un alérgeno sin declarar (no se guarda: queda sin datos). */
 export const UNDECLARED = "undeclared";

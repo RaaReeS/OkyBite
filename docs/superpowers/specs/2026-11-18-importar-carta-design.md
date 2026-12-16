@@ -6,7 +6,7 @@ Fecha: 2026-11-18 · Estado: pendiente de aprobación
 
 Dar de alta la carta es lo más lento para un restaurante: hoy cada plato se escribe a mano y se
 declaran sus 14 alérgenos uno a uno. El restaurante podrá **subir fotos o un PDF de su carta** y
-SafeBite **leerá los platos** (nombre, precio, categoría, descripción e ingredientes si aparecen) y
+OkyBite **leerá los platos** (nombre, precio, categoría, descripción e ingredientes si aparecen) y
 **propondrá alérgenos**. El restaurante revisa y confirma. El objetivo es ahorrar tiempo sin
 rebajar la seguridad del filtro.
 

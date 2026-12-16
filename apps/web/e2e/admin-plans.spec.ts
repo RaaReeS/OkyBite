@@ -13,7 +13,7 @@ test.describe("planes de las cuentas (administración)", () => {
       .click();
     const form = admin.getByRole("form", { name: "Cambiar el plan de una cuenta" });
 
-    await form.getByLabel("Email de la cuenta").fill("nadie@safebite.test");
+    await form.getByLabel("Email de la cuenta").fill("nadie@okybite.test");
     await form.getByRole("button", { name: "Dar premium" }).click();
     await expect(form.getByText("No hay ninguna cuenta con ese email.")).toBeVisible();
 

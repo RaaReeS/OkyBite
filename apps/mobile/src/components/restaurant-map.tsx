@@ -1,4 +1,4 @@
-import { isValidCoordinates, type Coordinates, type FilterStatus } from "@safebite/core";
+import { isValidCoordinates, type Coordinates, type FilterStatus } from "@okybite/core";
 import { StyleSheet, Text, View } from "react-native";
 import MapView, { Callout, Marker, type Region } from "react-native-maps";
 import { STATUS_STYLES } from "@/components/status-badge";

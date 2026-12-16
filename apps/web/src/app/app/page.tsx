@@ -4,7 +4,7 @@ import { BackButton } from "./back-button";
 
 export const metadata: Metadata = { title: getMessages().appPromo.pageMetaTitle };
 
-// Destino del botón "Guarda tu perfil: descarga SafeBite" de la carta pública
+// Destino del botón "Guarda tu perfil: descarga OkyBite" de la carta pública
 // mientras la app no está publicada (fase 6).
 export default function AppPage() {
   const t = getMessages();

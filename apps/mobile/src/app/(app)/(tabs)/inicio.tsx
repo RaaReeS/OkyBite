@@ -4,7 +4,7 @@ import {
   evaluateAllergens,
   productDeclarations,
   type Allergen,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Icon } from "@/components/icon";
 import { LinearGradient } from "expo-linear-gradient";
 import { Stack, useFocusEffect, useRouter } from "expo-router";

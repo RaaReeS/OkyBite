@@ -3,11 +3,11 @@ import {
   ALLERGEN_ICON_STROKE_WIDTH,
   ALLERGEN_ICON_VIEWBOX,
   type Allergen,
-} from "@safebite/core";
+} from "@okybite/core";
 import Svg, { Circle, Path } from "react-native-svg";
 import { useTheme } from "@/theme";
 
-// Mismos dibujos que la web (definidos en @safebite/core). Decorativos: siempre
+// Mismos dibujos que la web (definidos en @okybite/core). Decorativos: siempre
 // van junto al nombre del alérgeno, así que se ocultan a VoiceOver.
 export function AllergenIcon({
   allergen,

@@ -1,10 +1,10 @@
 // Textos de la app en español. Para añadir un idioma: crear otro archivo con el
 // mismo tipo (Messages) y elegirlo en getMessages(). Los textos del filtro, los
-// alérgenos y los errores de validación viven en @safebite/core.
+// alérgenos y los errores de validación viven en @okybite/core.
 
 export const es = {
   common: {
-    appName: "SafeBite",
+    appName: "OkyBite",
     tagline: "Guarda tus alergias una vez y consulta cartas filtradas para ti.",
     loading: "Cargando…",
     genericError: "Ha ocurrido un error inesperado. Inténtalo de nuevo en unos minutos.",
@@ -24,7 +24,7 @@ export const es = {
       family: "Filtra a la vez para toda tu familia",
     },
     disclaimer:
-      "SafeBite muestra la información de alérgenos declarada por cada establecimiento. Confirma siempre con el establecimiento y revisa la etiqueta física.",
+      "OkyBite muestra la información de alérgenos declarada por cada establecimiento. Confirma siempre con el establecimiento y revisa la etiqueta física.",
   },
   auth: {
     email: "Email",
@@ -128,7 +128,7 @@ export const es = {
       "Tu ubicación solo se usa en el móvil para ordenar por cercanía: no se guarda ni se envía.",
     results: (n: number) => (n === 1 ? "1 restaurante" : `${n} restaurantes`),
     allRestaurants: (n: number) =>
-      n === 1 ? "1 restaurante en SafeBite" : `Todos los restaurantes (${n})`,
+      n === 1 ? "1 restaurante en OkyBite" : `Todos los restaurantes (${n})`,
     showAll: "Ver todos los restaurantes",
     sortByProximity: "Ordenar por cercanía",
     byProximity: "de más cerca a más lejos",
@@ -208,7 +208,7 @@ export const es = {
     cameraLabel: "Cámara para leer el código de barras",
     permissionTitle: "Permiso de cámara",
     permissionText:
-      "SafeBite usa la cámara solo para leer códigos de barras. No se guarda ninguna imagen.",
+      "OkyBite usa la cámara solo para leer códigos de barras. No se guarda ninguna imagen.",
     allowCamera: "Permitir la cámara",
     permissionDenied:
       "Sin permiso de cámara no podemos leer el código. Puedes escribirlo a mano o activarlo en Ajustes.",
@@ -268,7 +268,7 @@ export const es = {
   request: {
     title: "Pide un restaurante",
     description:
-      "Cuéntanos qué restaurante te gustaría encontrar en SafeBite y le invitaremos a publicar su carta con la información de alérgenos.",
+      "Cuéntanos qué restaurante te gustaría encontrar en OkyBite y le invitaremos a publicar su carta con la información de alérgenos.",
     name: "Nombre del restaurante",
     city: "Ciudad",
     submit: "Enviar solicitud",
@@ -284,7 +284,7 @@ export const es = {
     reasonLegend: "¿Qué ocurre?",
     detailsLabel: "Cuéntanos más (opcional)",
     detailsHint:
-      "No incluyas datos de salud. Este texto solo lo ve el equipo de SafeBite: el restaurante nunca lo ve.",
+      "No incluyas datos de salud. Este texto solo lo ve el equipo de OkyBite: el restaurante nunca lo ve.",
     send: "Enviar aviso",
     thanks: "Gracias. Hemos recibido tu aviso y lo revisaremos.",
     back: "Volver a la carta",
@@ -297,7 +297,7 @@ export const es = {
   consent: {
     title: "Tus datos de salud",
     intro:
-      "Para filtrar las cartas según tus alergias, SafeBite necesita guardar tu perfil de alergias e intolerancias. Es un dato de salud, así que solo lo guardamos con tu consentimiento explícito.",
+      "Para filtrar las cartas según tus alergias, OkyBite necesita guardar tu perfil de alergias e intolerancias. Es un dato de salud, así que solo lo guardamos con tu consentimiento explícito.",
     points: [
       "Lo usamos únicamente para filtrar las cartas y los productos que consultes.",
       "Solo tú puedes verlo. Nunca se comparte con los restaurantes ni con nadie más.",
@@ -305,7 +305,7 @@ export const es = {
       "Puedes retirar tu consentimiento cuando quieras desde «Mi cuenta»: tus alergias se borrarán en ese momento.",
     ],
     checkbox:
-      "Doy mi consentimiento explícito para que SafeBite guarde y use mi perfil de alergias e intolerancias con esta finalidad.",
+      "Doy mi consentimiento explícito para que OkyBite guarde y use mi perfil de alergias e intolerancias con esta finalidad.",
     accept: "Continuar",
     privacy: "Leer la política de privacidad",
   },
@@ -342,7 +342,7 @@ export const es = {
     nameHint: "Por ejemplo, «Lucía» o «Abuelo».",
     nameInvalid: "Escribe un nombre de 1 a 40 caracteres.",
     guardian:
-      "Soy su madre, padre o tutor legal, o tengo su permiso para guardar sus alergias en SafeBite.",
+      "Soy su madre, padre o tutor legal, o tengo su permiso para guardar sus alergias en OkyBite.",
     guardianRequired:
       "Para guardar las alergias de otra persona necesitas su permiso o ser su tutor.",
     add: "Añadir",
@@ -385,7 +385,7 @@ export const es = {
     cancel: "Cancelar",
     error: "No se ha podido completar la acción. Inténtalo de nuevo.",
     exportDescription:
-      "Descarga una copia de los datos que SafeBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
+      "Descarga una copia de los datos que OkyBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
     export: "Descargar mis datos",
     exportRateLimited: "Has descargado tus datos demasiadas veces hoy. Inténtalo de nuevo mañana.",
     exportFailed: "No hemos podido preparar tus datos. Inténtalo de nuevo más tarde.",

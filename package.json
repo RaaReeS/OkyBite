@@ -1,5 +1,5 @@
 {
-  "name": "safebite",
+  "name": "okybite",
   "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "packageManager": "pnpm@10.34.9",
@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev:web": "pnpm --filter @safebite/web dev",
-    "dev:mobile": "pnpm --filter @safebite/mobile start",
+    "dev:web": "pnpm --filter @okybite/web dev",
+    "dev:mobile": "pnpm --filter @okybite/mobile start",
     "test": "turbo run test",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
@@ -19,8 +19,8 @@
     "db:reset": "supabase db reset",
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > packages/core/src/db/database.types.ts && prettier --write packages/core/src/db/database.types.ts",
-    "test:mutation": "pnpm --filter @safebite/core test:mutation",
-    "test:e2e": "pnpm --filter @safebite/web test:e2e"
+    "test:mutation": "pnpm --filter @okybite/core test:mutation",
+    "test:e2e": "pnpm --filter @okybite/web test:e2e"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

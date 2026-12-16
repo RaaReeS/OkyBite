@@ -8,7 +8,7 @@ import { IconBadge } from "@/components/ui/card";
 import { getMessages } from "@/i18n";
 import { listMyRestaurants } from "@/lib/data/restaurants";
 
-export const metadata: Metadata = { title: "Mis restaurantes · SafeBite" };
+export const metadata: Metadata = { title: "Mis restaurantes · OkyBite" };
 
 export default async function PanelPage() {
   const t = getMessages();

@@ -1,4 +1,4 @@
-import { FILTER_DISCLAIMER } from "@safebite/core";
+import { FILTER_DISCLAIMER } from "@okybite/core";
 import { Icon } from "@/components/icon";
 import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect, useRouter } from "expo-router";

@@ -6,7 +6,7 @@ import {
   productDeclarations,
   type Allergen,
   type OffProduct,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Image, Linking, Text, View } from "react-native";

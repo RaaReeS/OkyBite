@@ -7,7 +7,7 @@ import {
   suitabilityByRestaurant,
   type Coordinates,
   type FilterStatus,
-} from "@safebite/core";
+} from "@okybite/core";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";

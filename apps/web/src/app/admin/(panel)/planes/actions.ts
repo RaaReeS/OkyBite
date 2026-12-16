@@ -1,6 +1,6 @@
 "use server";
 
-import { emailSchema } from "@safebite/core";
+import { emailSchema } from "@okybite/core";
 import { getMessages } from "@/i18n";
 import { requireAdmin } from "@/lib/auth";
 import { textField, toFieldErrors, type FormState } from "@/lib/forms";

@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { OFF_INGREDIENTS_COMPLETED, type OffProduct } from "@safebite/core";
+import { OFF_INGREDIENTS_COMPLETED, type OffProduct } from "@okybite/core";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react-native";
 import * as Camera from "expo-camera";
 import { renderRouter } from "expo-router/testing-library";
@@ -265,7 +265,7 @@ describe("resultado del producto", () => {
     expect(screen.getByText(/la lista de ingredientes está completa/)).toBeTruthy();
     await waitFor(() =>
       expect(AsyncStorage.setItem).toHaveBeenCalledWith(
-        `safebite.product-history.${USER_ID}`,
+        `okybite.product-history.${USER_ID}`,
         expect.stringContaining(CODE),
       ),
     );

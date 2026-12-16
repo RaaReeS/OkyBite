@@ -1,4 +1,4 @@
-import { newPasswordSchema, otpCodeSchema } from "@safebite/core";
+import { newPasswordSchema, otpCodeSchema } from "@okybite/core";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text } from "react-native";

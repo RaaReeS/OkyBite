@@ -1,7 +1,7 @@
 import type { Allergen } from "./allergens";
 
 /**
- * Iconos propios de SafeBite (dibujados para este proyecto) como DATOS, sin
+ * Iconos propios de OkyBite (dibujados para este proyecto) como DATOS, sin
  * React, para que la web (SVG) y la app (react-native-svg) dibujen exactamente
  * lo mismo. Son decorativos: siempre se muestran junto al nombre del alérgeno.
  *

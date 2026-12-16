@@ -8,7 +8,7 @@ export { MenuReaderError } from "./errors";
 /**
  * Lector de cartas: recibe las páginas de la carta (imágenes JPEG en data URL)
  * y devuelve la respuesta del modelo sin validar (`{ dishes: [...] }`), que
- * valida `parseMenuResponse` de @safebite/core.
+ * valida `parseMenuResponse` de @okybite/core.
  *
  * Intercambiable: hoy Groq (plan gratis). Con MENU_READER=fake (tests) se usa
  * un lector simulado y no se llama a nadie.

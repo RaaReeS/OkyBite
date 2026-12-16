@@ -5,7 +5,7 @@ import { Alert } from "@/components/ui/alert";
 import { getMessages } from "@/i18n";
 import { getMyMenuPreview } from "@/lib/data/dishes";
 
-export const metadata: Metadata = { title: "Vista previa · SafeBite" };
+export const metadata: Metadata = { title: "Vista previa · OkyBite" };
 
 // Mismo componente que la carta pública (/r/[slug]): lo que ve el dueño aquí es
 // exactamente lo que verán sus clientes, aunque la carta aún no esté publicada.

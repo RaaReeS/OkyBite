@@ -1,11 +1,11 @@
 // Textos de la web en español. Para añadir un idioma: crear otro archivo con el
 // mismo tipo (Messages) y elegirlo en getMessages().
 // Los textos del filtro, los alérgenos y los errores de validación viven en
-// @safebite/core porque los comparten web y móvil.
+// @okybite/core porque los comparten web y móvil.
 
 export const es = {
   common: {
-    appName: "SafeBite",
+    appName: "OkyBite",
     forRestaurants: "para restaurantes",
     tagline:
       "Cartas y productos filtrados según tus alergias, con lo que declara cada establecimiento.",
@@ -221,8 +221,8 @@ export const es = {
     home: {
       greeting: (email: string) => `Hola, ${email}`,
       intro:
-        "Guarda tus alergias una vez y consulta las cartas de los restaurantes filtradas para ti. También puedes usar la app de SafeBite en el móvil con la misma cuenta.",
-      accountConfirmed: "Tu cuenta está confirmada. ¡Bienvenido a SafeBite!",
+        "Guarda tus alergias una vez y consulta las cartas de los restaurantes filtradas para ti. También puedes usar la app de OkyBite en el móvil con la misma cuenta.",
+      accountConfirmed: "Tu cuenta está confirmada. ¡Bienvenido a OkyBite!",
       passwordChanged: "Tu contraseña se ha cambiado.",
       allergiesTitle: "Mis alergias",
       noConsent: "Aún no has configurado tus alergias.",
@@ -237,7 +237,7 @@ export const es = {
     consent: {
       title: "Tus datos de salud",
       intro:
-        "Para filtrar las cartas según tus alergias, SafeBite necesita guardar tu perfil de alergias e intolerancias. Es un dato de salud, así que solo lo guardamos con tu consentimiento explícito.",
+        "Para filtrar las cartas según tus alergias, OkyBite necesita guardar tu perfil de alergias e intolerancias. Es un dato de salud, así que solo lo guardamos con tu consentimiento explícito.",
       points: [
         "Lo usamos únicamente para filtrar las cartas y los productos que consultes.",
         "Solo tú puedes verlo. Nunca se comparte con los restaurantes ni con nadie más.",
@@ -245,7 +245,7 @@ export const es = {
         "Puedes retirar tu consentimiento cuando quieras desde «Mi cuenta»: tus alergias se borrarán en ese momento.",
       ],
       checkbox:
-        "Doy mi consentimiento explícito para que SafeBite guarde y use mi perfil de alergias e intolerancias con esta finalidad.",
+        "Doy mi consentimiento explícito para que OkyBite guarde y use mi perfil de alergias e intolerancias con esta finalidad.",
       required: "Para guardar tus alergias necesitamos tu consentimiento explícito.",
       accept: "Continuar",
       privacy: "Leer la política de privacidad",
@@ -331,7 +331,7 @@ export const es = {
     advice: "Revisa su declaración y confirma con tu cocina.",
     hidden: "Plato oculto por una incidencia reportada",
     hiddenAdvice:
-      "No se muestra en tu carta pública. SafeBite lo mostrará de nuevo cuando se haya revisado.",
+      "No se muestra en tu carta pública. OkyBite lo mostrará de nuevo cuando se haya revisado.",
   },
   reports: {
     signIn: "Inicia sesión para avisar de un error",
@@ -342,7 +342,7 @@ export const es = {
     reasonLegend: "¿Qué ocurre?",
     detailsLabel: "Cuéntanos más (opcional)",
     detailsHint:
-      "No incluyas datos de salud. Este texto solo lo ve el equipo de SafeBite: el restaurante nunca lo ve.",
+      "No incluyas datos de salud. Este texto solo lo ve el equipo de OkyBite: el restaurante nunca lo ve.",
     send: "Enviar aviso",
     sending: "Enviando…",
     cancel: "Cancelar",
@@ -367,7 +367,7 @@ export const es = {
     filter: "Filtrar",
     newer: "← Más recientes",
     older: "Anteriores →",
-    actors: { owner: "Tú", admin: "Administración de SafeBite", system: "Sistema" },
+    actors: { owner: "Tú", admin: "Administración de OkyBite", system: "Sistema" },
     dishCreated: (name: string) => `Plato creado: ${name}`,
     dishDeleted: (name: string) => `Plato eliminado: ${name}`,
     dishChanged: (name: string) => `Plato «${name}» modificado`,
@@ -394,7 +394,7 @@ export const es = {
   dataExport: {
     title: "Mis datos",
     description:
-      "Descarga una copia de los datos que SafeBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
+      "Descarga una copia de los datos que OkyBite guarda de ti, en un archivo JSON. Este archivo contiene tus datos de salud: guárdalo en un lugar seguro.",
     download: "Descargar mis datos",
     tooMany: "Has descargado tus datos demasiadas veces hoy. Inténtalo de nuevo mañana.",
     unauthorized: "Inicia sesión para descargar tus datos.",
@@ -416,7 +416,7 @@ export const es = {
     nameHint: "Por ejemplo, «Lucía» o «Abuelo». No hace falta el nombre completo.",
     nameInvalid: "Escribe un nombre de 1 a 40 caracteres.",
     guardian:
-      "Soy su madre, padre o tutor legal, o tengo su permiso para guardar sus alergias en SafeBite.",
+      "Soy su madre, padre o tutor legal, o tengo su permiso para guardar sus alergias en OkyBite.",
     guardianRequired:
       "Para guardar las alergias de otra persona necesitas su permiso o ser su tutor.",
     add: "Añadir",
@@ -466,7 +466,7 @@ export const es = {
       step1: "Abre tu app de autenticación y añade una cuenta nueva.",
       step2: "Escanea este código QR (o escribe la clave a mano).",
       step3: "Escribe el código de 6 cifras que te muestre la app.",
-      qrAlt: "Código QR para añadir SafeBite a tu app de autenticación",
+      qrAlt: "Código QR para añadir OkyBite a tu app de autenticación",
       manualKey: "Clave para escribirla a mano:",
       codeFormLabel: "Código de verificación",
       codeLabel: "Código de 6 cifras",
@@ -595,7 +595,7 @@ export const es = {
     badge: { pending: "Pendiente de verificación", verified: "Verificado", rejected: "Rechazado" },
     pendingTitle: "Pendiente de verificación",
     pending:
-      "Para proteger a las personas con alergias, el equipo de SafeBite comprueba que cada restaurante lo gestiona su dueño. Tu carta no será visible para los clientes hasta entonces. Te contactaremos en el teléfono del establecimiento o en el email de tu cuenta.",
+      "Para proteger a las personas con alergias, el equipo de OkyBite comprueba que cada restaurante lo gestiona su dueño. Tu carta no será visible para los clientes hasta entonces. Te contactaremos en el teléfono del establecimiento o en el email de tu cuenta.",
     rejectedTitle: "No hemos podido verificar este restaurante",
     rejectedReason: "Motivo:",
     rejectedHelp:
@@ -603,7 +603,7 @@ export const es = {
     identityChangeWarning:
       "Si cambias el nombre, la ciudad o la dirección, tendremos que verificar el restaurante de nuevo y la carta dejará de verse mientras tanto.",
     notVisibleYet:
-      "Tu carta aún no es visible para los clientes: está pendiente de verificación por el equipo de SafeBite.",
+      "Tu carta aún no es visible para los clientes: está pendiente de verificación por el equipo de OkyBite.",
   },
   restaurant: {
     newTitle: "Nuevo restaurante",
@@ -776,7 +776,7 @@ export const es = {
       "Escanea el código con la cámara de tu móvil para ver la carta y filtrarla según tus alergias.",
   },
   menu: {
-    metaTitle: (name: string) => `Carta de ${name} · SafeBite`,
+    metaTitle: (name: string) => `Carta de ${name} · OkyBite`,
     metaDescription: (name: string) =>
       `Carta de ${name} con información de alérgenos declarada por el establecimiento.`,
     call: "Llamar",
@@ -788,7 +788,7 @@ export const es = {
     noDeclarations: "El establecimiento no ha declarado los alérgenos de este plato.",
     undeclared: (n: number) =>
       n === 1 ? "1 alérgeno sin declarar" : `${n} alérgenos sin declarar`,
-    poweredBy: "Carta digital con SafeBite",
+    poweredBy: "Carta digital con OkyBite",
     filterTitle: "¿Qué alérgenos quieres evitar?",
     filterHint: "Tu selección no se guarda ni se envía: solo se usa en esta pantalla.",
     backToSearch: "← Restaurantes",
@@ -824,10 +824,10 @@ export const es = {
       "Esta carta no existe o el establecimiento la ha retirado. Pregunta en el local por su carta.",
   },
   appPromo: {
-    button: "Guarda tu perfil: descarga SafeBite",
+    button: "Guarda tu perfil: descarga OkyBite",
     text: "Con la app guardas tus alergias una sola vez y las cartas se filtran automáticamente.",
-    pageTitle: "SafeBite para tu móvil",
-    pageMetaTitle: "App de SafeBite · Próximamente",
+    pageTitle: "OkyBite para tu móvil",
+    pageMetaTitle: "App de OkyBite · Próximamente",
     soon: "Próximamente en Android e iOS.",
     pageText:
       "Configura tu perfil de alergias e intolerancias una vez y consulta las cartas de los restaurantes filtradas automáticamente. También podrás escanear el código de barras de productos envasados.",

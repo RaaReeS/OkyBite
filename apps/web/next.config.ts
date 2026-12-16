@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * Cabeceras de seguridad para todas las páginas.
- * - Ninguna web puede mostrar SafeBite dentro de un marco (evita que engañen a
+ * - Ninguna web puede mostrar OkyBite dentro de un marco (evita que engañen a
  *   un dueño para pulsar "Publicar" o "Borrar" sin saberlo: clickjacking).
  * - El navegador no adivina tipos de archivo (nosniff).
  * - A otras webs solo se envía el dominio de origen, nunca la ruta.
@@ -32,8 +32,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // PDF.js se carga tal cual en el servidor (texto de los PDF de las cartas).
   serverExternalPackages: ["pdfjs-dist"],
-  // @safebite/core se consume como código TypeScript sin compilar.
-  transpilePackages: ["@safebite/core"],
+  // @okybite/core se consume como código TypeScript sin compilar.
+  transpilePackages: ["@okybite/core"],
   turbopack: {
     rules: {
       "*.css": {

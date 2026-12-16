@@ -1,4 +1,4 @@
-import { ALLERGEN_LABELS } from "@safebite/core";
+import { ALLERGEN_LABELS } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AllergenIcon } from "@/components/menu/allergen-icon";
@@ -10,7 +10,7 @@ import { requireDiner } from "@/lib/auth";
 import { getMyFamily } from "@/lib/data/family";
 import { getMyHealthProfile } from "@/lib/data/health-profile";
 
-export const metadata: Metadata = { title: "Inicio · SafeBite" };
+export const metadata: Metadata = { title: "Inicio · OkyBite" };
 
 const HERO_LINK =
   "inline-flex min-h-11 w-fit items-center rounded-full bg-card px-5 text-sm font-semibold text-primary-strong shadow-card hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-card";

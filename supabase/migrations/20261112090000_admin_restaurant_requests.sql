@@ -1,7 +1,7 @@
 -- Gestión de las solicitudes "Pide este restaurante" por parte del administrador.
 --
 -- Cada solicitud tiene un estado: 'pending' (pendiente) o 'added' (el
--- restaurante ya está en SafeBite). El comensal no puede escribirlo: su permiso
+-- restaurante ya está en OkyBite). El comensal no puede escribirlo: su permiso
 -- de inserción solo cubre restaurant_name y city, así que siempre nace 'pending'.
 --
 -- El administrador no lee la tabla directamente: usa dos funciones que agrupan

@@ -7,7 +7,7 @@ import { AllergiesForm } from "../../alergias/health-forms";
 import { deleteFamilyMember, renameFamilyMember, saveFamilyMemberAllergens } from "../actions";
 import { RenameMemberForm } from "../family-forms";
 
-export const metadata: Metadata = { title: "Familiar · SafeBite" };
+export const metadata: Metadata = { title: "Familiar · OkyBite" };
 
 export default async function FamilyMemberPage({ params }: PageProps<"/comensal/familia/[id]">) {
   const t = getMessages();

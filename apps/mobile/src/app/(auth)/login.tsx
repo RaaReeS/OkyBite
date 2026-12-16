@@ -1,4 +1,4 @@
-import { signInSchema } from "@safebite/core";
+import { signInSchema } from "@okybite/core";
 import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
 import { Button } from "@/components/button";

@@ -1,5 +1,5 @@
 import "react-native-url-polyfill/auto";
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { createClient } from "@supabase/supabase-js";
 import { AppState } from "react-native";
 import { env } from "./env";

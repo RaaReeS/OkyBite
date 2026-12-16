@@ -124,9 +124,9 @@ as $$
 declare
   provider text := private.admin_email_setting('admin_email_provider');
   sender text := private.admin_email_setting('admin_email_sender');
-  subject text := 'Tu código de acceso a la administración de SafeBite';
+  subject text := 'Tu código de acceso a la administración de OkyBite';
   body text := format(
-    'Tu código de verificación es %s. Caduca en 10 minutos. Si no has intentado entrar en la administración de SafeBite, cambia tu contraseña.',
+    'Tu código de verificación es %s. Caduca en 10 minutos. Si no has intentado entrar en la administración de OkyBite, cambia tu contraseña.',
     code);
 begin
   if sender is null then
@@ -144,7 +144,7 @@ begin
         'Content-Type', 'application/json',
         'Accept', 'application/json'),
       body := jsonb_build_object(
-        'sender', jsonb_build_object('email', sender, 'name', 'SafeBite'),
+        'sender', jsonb_build_object('email', sender, 'name', 'OkyBite'),
         'to', jsonb_build_array(jsonb_build_object('email', recipient)),
         'subject', subject,
         'textContent', body)
@@ -154,7 +154,7 @@ begin
       url := private.admin_email_setting('admin_email_api_url'),
       headers := jsonb_build_object('Content-Type', 'application/json'),
       body := jsonb_build_object(
-        'From', jsonb_build_object('Email', sender, 'Name', 'SafeBite'),
+        'From', jsonb_build_object('Email', sender, 'Name', 'OkyBite'),
         'To', jsonb_build_array(jsonb_build_object('Email', recipient)),
         'Subject', subject,
         'Text', body)

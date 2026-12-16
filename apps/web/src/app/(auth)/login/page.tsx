@@ -1,4 +1,4 @@
-import { safeRedirectPath } from "@safebite/core";
+import { safeRedirectPath } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,7 +6,7 @@ import { Alert } from "@/components/ui/alert";
 import { getMessages } from "@/i18n";
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Entrar · SafeBite" };
+export const metadata: Metadata = { title: "Entrar · OkyBite" };
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   const t = getMessages();

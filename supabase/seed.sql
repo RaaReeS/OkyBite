@@ -2,11 +2,11 @@
 -- `supabase db push` no aplica este archivo en producción.
 --
 -- Cuentas (contraseña: password123):
---   restaurante@safebite.test  -> restaurant_owner, dueño de "La Huerta Demo"
---   comensal@safebite.test     -> diner, celíaco y alérgico a frutos de cáscara
---   admin@safebite.test        -> admin, con verificación en dos pasos (TOTP) ya activada.
+--   restaurante@okybite.test  -> restaurant_owner, dueño de "La Huerta Demo"
+--   comensal@okybite.test     -> diner, celíaco y alérgico a frutos de cáscara
+--   admin@okybite.test        -> admin, con verificación en dos pasos (TOTP) ya activada.
 --                                 Clave TOTP de pruebas: JBSWY3DPEHPK3PXP (solo local).
---   admin-nuevo@safebite.test  -> admin SIN verificación en dos pasos (para probar el alta)
+--   admin-nuevo@okybite.test  -> admin SIN verificación en dos pasos (para probar el alta)
 
 -- ---------------------------------------------------------------------------
 -- Usuarios
@@ -17,25 +17,25 @@ insert into auth.users (
   confirmation_token, recovery_token, email_change_token_new, email_change
 ) values
   ('00000000-0000-0000-0000-000000000000', '10000000-0000-0000-0000-000000000001',
-   'authenticated', 'authenticated', 'restaurante@safebite.test',
+   'authenticated', 'authenticated', 'restaurante@okybite.test',
    extensions.crypt('password123', extensions.gen_salt('bf')), now(),
    '{"provider": "email", "providers": ["email"]}',
    '{"role": "restaurant_owner", "display_name": "Restaurante Demo", "accepted_terms": true}',
    now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '20000000-0000-0000-0000-000000000001',
-   'authenticated', 'authenticated', 'comensal@safebite.test',
+   'authenticated', 'authenticated', 'comensal@okybite.test',
    extensions.crypt('password123', extensions.gen_salt('bf')), now(),
    '{"provider": "email", "providers": ["email"]}',
    '{"display_name": "Comensal Demo"}',
    now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '40000000-0000-0000-0000-000000000001',
-   'authenticated', 'authenticated', 'admin@safebite.test',
+   'authenticated', 'authenticated', 'admin@okybite.test',
    extensions.crypt('password123', extensions.gen_salt('bf')), now(),
    '{"provider": "email", "providers": ["email"]}',
    '{"display_name": "Administración"}',
    now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '40000000-0000-0000-0000-000000000002',
-   'authenticated', 'authenticated', 'admin-nuevo@safebite.test',
+   'authenticated', 'authenticated', 'admin-nuevo@okybite.test',
    extensions.crypt('password123', extensions.gen_salt('bf')), now(),
    '{"provider": "email", "providers": ["email"]}',
    '{"display_name": "Administración nueva"}',
@@ -49,8 +49,8 @@ select gen_random_uuid(), u.id, u.id::text, 'email',
   now(), now(), now()
 from auth.users u
 where u.email in (
-  'restaurante@safebite.test', 'comensal@safebite.test', 'admin@safebite.test',
-  'admin-nuevo@safebite.test'
+  'restaurante@okybite.test', 'comensal@okybite.test', 'admin@okybite.test',
+  'admin-nuevo@okybite.test'
 );
 
 -- El rol admin nunca se asigna desde el cliente: aquí (y en producción, con SQL
@@ -146,5 +146,5 @@ insert into public.restaurant_requests (user_id, restaurant_name, city, status, 
 -- (En producción, estos valores se guardan a mano en Vault con Brevo.)
 -- ---------------------------------------------------------------------------
 select vault.create_secret('mailpit', 'admin_email_provider');
-select vault.create_secret('no-reply@safebite.test', 'admin_email_sender');
-select vault.create_secret('http://supabase_inbucket_safebite:8025/api/v1/send', 'admin_email_api_url');
+select vault.create_secret('no-reply@okybite.test', 'admin_email_sender');
+select vault.create_secret('http://supabase_inbucket_okybite:8025/api/v1/send', 'admin_email_api_url');

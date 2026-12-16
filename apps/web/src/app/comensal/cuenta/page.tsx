@@ -7,7 +7,7 @@ import { requireDiner } from "@/lib/auth";
 import { getMyHealthProfile } from "@/lib/data/health-profile";
 import { deleteMyAccount, withdrawHealthConsent } from "../actions";
 
-export const metadata: Metadata = { title: "Mi cuenta · SafeBite" };
+export const metadata: Metadata = { title: "Mi cuenta · OkyBite" };
 
 export default async function DinerAccountPage({ searchParams }: PageProps<"/comensal/cuenta">) {
   const t = getMessages();

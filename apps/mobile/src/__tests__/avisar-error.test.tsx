@@ -1,4 +1,4 @@
-import { ALLERGENS } from "@safebite/core";
+import { ALLERGENS } from "@okybite/core";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/testing-library";
 import * as menu from "@/lib/menu";

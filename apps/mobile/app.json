@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "SafeBite",
-    "slug": "safebite",
+    "name": "OkyBite",
+    "slug": "okybite",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -21,7 +21,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "safebite",
+    "scheme": "okybite",
     "plugins": [
       "expo-router",
       "expo-status-bar",
@@ -29,13 +29,13 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "SafeBite usa tu ubicación solo mientras usas la app, para ordenar los restaurantes por cercanía. No se guarda ni se envía a ningún servidor."
+          "locationWhenInUsePermission": "OkyBite usa tu ubicación solo mientras usas la app, para ordenar los restaurantes por cercanía. No se guarda ni se envía a ningún servidor."
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "SafeBite usa la cámara solo para leer el código de barras de los productos. No se guarda ninguna imagen.",
+          "cameraPermission": "OkyBite usa la cámara solo para leer el código de barras de los productos. No se guarda ninguna imagen.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }

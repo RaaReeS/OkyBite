@@ -6,7 +6,7 @@ import { getMessages } from "@/i18n";
 import { getMyRestaurant } from "@/lib/data/restaurants";
 import { menuUrl } from "@/lib/qr";
 
-export const metadata: Metadata = { title: "Código QR · SafeBite" };
+export const metadata: Metadata = { title: "Código QR · OkyBite" };
 
 export default async function QrPage({ params }: PageProps<"/panel/restaurantes/[id]/qr">) {
   const t = getMessages();

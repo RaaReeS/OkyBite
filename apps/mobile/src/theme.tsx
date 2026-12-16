@@ -173,7 +173,7 @@ function buildTheme(scheme: ColorScheme): Theme {
 const THEMES: Record<ColorScheme, Theme> = { light: buildTheme("light"), dark: buildTheme("dark") };
 
 /** Donde se recuerda la preferencia (no es un dato sensible). */
-export const APPEARANCE_STORAGE_KEY = "safebite.appearance";
+export const APPEARANCE_STORAGE_KEY = "okybite.appearance";
 
 type ThemeContextValue = Theme & {
   appearance: Appearance;

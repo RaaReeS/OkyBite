@@ -1,4 +1,4 @@
-import type { Locale } from "@safebite/core";
+import type { Locale } from "@okybite/core";
 import { es, type Messages } from "./es";
 
 const MESSAGES: Record<Locale, Messages> = { es };

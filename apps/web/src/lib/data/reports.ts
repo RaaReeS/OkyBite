@@ -1,5 +1,5 @@
 import "server-only";
-import type { ReportReason } from "@safebite/core";
+import type { ReportReason } from "@okybite/core";
 import { requireAdmin } from "@/lib/auth";
 import { getMyRestaurant } from "@/lib/data/restaurants";
 import { createSupabaseServerClient } from "@/lib/supabase/server";

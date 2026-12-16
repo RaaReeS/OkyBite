@@ -20,7 +20,7 @@ export async function GET(
       "Content-Type": "image/png",
       "Content-Disposition": inline
         ? "inline"
-        : `attachment; filename="safebite-qr-${restaurant.slug}.png"`,
+        : `attachment; filename="okybite-qr-${restaurant.slug}.png"`,
       "Cache-Control": "private, no-store",
     },
   });

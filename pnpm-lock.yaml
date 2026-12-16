@@ -41,7 +41,7 @@ importers:
       '@react-native-async-storage/async-storage':
         specifier: 2.2.0
         version: 2.2.0(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.0)(react@19.3.0))
-      '@safebite/core':
+      '@okybite/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@supabase/supabase-js':
@@ -144,7 +144,7 @@ importers:
       '@react-pdf/renderer':
         specifier: ^4.9.0
         version: 4.9.0(react@19.3.0)
-      '@safebite/core':
+      '@okybite/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@supabase/ssr':

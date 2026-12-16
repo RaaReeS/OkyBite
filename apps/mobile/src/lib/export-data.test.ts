@@ -20,7 +20,7 @@ describe("exportMyData", () => {
     expect(result).toEqual({
       ok: true,
       json: JSON.stringify({ account: { email: "a@b.test" } }, null, 2),
-      fileName: "safebite-datos-2026-11-25.json",
+      fileName: "okybite-datos-2026-11-25.json",
     });
   });
 

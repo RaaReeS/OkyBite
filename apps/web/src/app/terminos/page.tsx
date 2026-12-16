@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Términos de uso · SafeBite" };
+export const metadata: Metadata = { title: "Términos de uso · OkyBite" };
 
 // BORRADOR: pendiente de revisión legal (fase 8 de la hoja de ruta).
 export default function TermsPage() {
   return (
     <LegalPage title="Términos de uso">
-      <h2>Qué es SafeBite</h2>
+      <h2>Qué es OkyBite</h2>
       <p>
-        SafeBite es una herramienta para que los establecimientos publiquen la información de
+        OkyBite es una herramienta para que los establecimientos publiquen la información de
         alérgenos de su carta y para que las personas con alergias o intolerancias puedan
         consultarla filtrada según su perfil.
       </p>
@@ -22,11 +22,11 @@ export default function TermsPage() {
           n.º 1169/2011.
         </li>
         <li>
-          SafeBite no elabora los platos, no verifica la información declarada ni los procesos de
+          OkyBite no elabora los platos, no verifica la información declarada ni los procesos de
           cocina, y no puede evitar la contaminación cruzada.
         </li>
         <li>
-          SafeBite muestra la información tal como la declara el establecimiento. Las personas
+          OkyBite muestra la información tal como la declara el establecimiento. Las personas
           usuarias deben confirmar siempre con el establecimiento y revisar la etiqueta física.
         </li>
       </ul>

@@ -1,5 +1,5 @@
 import "server-only";
-import { groupDeclarationsByDish, normalizeImportedDish } from "@safebite/core";
+import { groupDeclarationsByDish, normalizeImportedDish } from "@okybite/core";
 import { notFound } from "next/navigation";
 import { findMyRestaurantForDownload, getMyRestaurant } from "@/lib/data/restaurants";
 import { isUuid } from "@/lib/ids";

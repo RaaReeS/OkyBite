@@ -1,4 +1,4 @@
-import { ALLERGENS } from "@safebite/core";
+import { ALLERGENS } from "@okybite/core";
 import { PAGE_SIZE, fetchAllPages, getSuitability } from "./suitability";
 
 const tables: Record<string, unknown[]> = {};

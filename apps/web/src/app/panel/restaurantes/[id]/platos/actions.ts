@@ -1,6 +1,6 @@
 "use server";
 
-import { ALLERGENS, dishAllergensSchema, dishSchema, type Allergen } from "@safebite/core";
+import { ALLERGENS, dishAllergensSchema, dishSchema, type Allergen } from "@okybite/core";
 import { refresh } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { getMessages } from "@/i18n";

@@ -22,7 +22,7 @@ export async function GET(
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="safebite-qr-${restaurant.slug}.pdf"`,
+      "Content-Disposition": `attachment; filename="okybite-qr-${restaurant.slug}.pdf"`,
       "Cache-Control": "private, no-store",
     },
   });

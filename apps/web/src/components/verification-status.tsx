@@ -1,4 +1,4 @@
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { Alert } from "@/components/ui/alert";
 import { getMessages } from "@/i18n";
 

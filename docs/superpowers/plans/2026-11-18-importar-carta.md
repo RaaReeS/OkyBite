@@ -96,7 +96,7 @@
     - recorta un nombre de 300 caracteres a 120;
     - `null` → `[]`.
   - `normalizeImportedDish`: `free_from` descartado y entrada que no es objeto → null.
-- [ ] Comprobar que los tests fallan, implementar, y que `pnpm --filter @safebite/core test`
+- [ ] Comprobar que los tests fallan, implementar, y que `pnpm --filter @okybite/core test`
       (cobertura 100 %) y `pnpm test:mutation` (100 %) pasan.
 - [ ] Commit.
 

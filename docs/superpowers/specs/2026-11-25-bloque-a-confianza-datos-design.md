@@ -4,7 +4,7 @@ Fecha: 2026-11-25 · Estado: pendiente de aprobación
 
 ## Intención
 
-Antes del piloto con restaurantes reales, SafeBite tiene que poder demostrar tres cosas: que el
+Antes del piloto con restaurantes reales, OkyBite tiene que poder demostrar tres cosas: que el
 usuario controla sus datos de salud (RGPD), que cada cambio en una carta deja rastro, y que un
 comensal puede avisar cuando una carta declara algo que no es cierto. Este bloque cubre los puntos
 **2, 5 y 8** de la lista de mejoras. Quedan fuera por decisión del usuario el aviso de carta
@@ -71,7 +71,7 @@ duplica los datos sin aportar más.
   solicitudes «Pide este restaurante», reportes enviados (con su texto libre) y, si es dueño, sus
   restaurantes con platos y declaraciones. No incluye historial de auditoría ni datos de otros.
 - Web: botón «Descargar mis datos» en `/comensal/cuenta` y en el panel (Route Handler que comprueba
-  sesión y devuelve `safebite-datos-AAAA-MM-DD.json` con `Content-Disposition`).
+  sesión y devuelve `okybite-datos-AAAA-MM-DD.json` con `Content-Disposition`).
 - Móvil: botón en Cuenta que pide el JSON y lo comparte con la hoja nativa de compartir.
 - Límite: 3 exportaciones por usuario y día (`SB429`) para que no sea una vía de carga.
 - Tests: pgTAP (un usuario no ve datos de otro, familiares solo del titular, dueño incluye su

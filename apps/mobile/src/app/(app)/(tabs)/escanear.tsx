@@ -1,4 +1,4 @@
-import { isValidBarcode, normalizeBarcode } from "@safebite/core";
+import { isValidBarcode, normalizeBarcode } from "@okybite/core";
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from "expo-camera";
 import { Stack, useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useRef, useState } from "react";

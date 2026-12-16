@@ -28,7 +28,7 @@ export async function startEnrollment(): Promise<TwoFactorState> {
 
   const { data, error } = await supabase.auth.mfa.enroll({
     factorType: "totp",
-    friendlyName: `SafeBite ${new Date().toISOString()}`,
+    friendlyName: `OkyBite ${new Date().toISOString()}`,
   });
   if (error) return { status: "error", message: t.admin.twoFactor.enrollError };
   return {

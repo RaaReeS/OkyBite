@@ -1,4 +1,4 @@
-import { ALLERGENS, ALLERGEN_LABELS, type Allergen } from "@safebite/core";
+import { ALLERGENS, ALLERGEN_LABELS, type Allergen } from "@okybite/core";
 import { Icon } from "@/components/icon";
 import { StyleSheet, Pressable, Text, View } from "react-native";
 import { AllergenIcon } from "@/components/allergen-icon";

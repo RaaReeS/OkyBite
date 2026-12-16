@@ -1,4 +1,4 @@
-import type { RestaurantRequestData } from "@safebite/core";
+import type { RestaurantRequestData } from "@okybite/core";
 import { supabase } from "./supabase";
 
 /**

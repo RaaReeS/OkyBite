@@ -1,8 +1,8 @@
-# SafeBite: Especificación del proyecto
+# OkyBite: Especificación del proyecto
 
 ## 1. Resumen
 
-SafeBite ayuda a personas con alergias e intolerancias alimentarias a encontrar qué pueden comer con seguridad, tanto en restaurantes como en el supermercado. El usuario define su perfil una vez y la carta de cada restaurante se adapta a él. Los restaurantes disponen de una herramienta sencilla para cumplir la normativa de alérgenos y atraer a un público muy fiel.
+OkyBite ayuda a personas con alergias e intolerancias alimentarias a encontrar qué pueden comer con seguridad, tanto en restaurantes como en el supermercado. El usuario define su perfil una vez y la carta de cada restaurante se adapta a él. Los restaurantes disponen de una herramienta sencilla para cumplir la normativa de alérgenos y atraer a un público muy fiel.
 
 ## 2. Problema
 
@@ -30,7 +30,7 @@ SafeBite ayuda a personas con alergias e intolerancias alimentarias a encontrar 
 - Sin registro ni descarga.
 - Selector rápido de alérgenos; los platos no aptos se ocultan o se tachan.
 - Iconos claros de alérgenos en cada plato.
-- Botón "Guarda tu perfil: descarga SafeBite".
+- Botón "Guarda tu perfil: descarga OkyBite".
 - El filtro es temporal y no se guarda ningún dato personal.
 
 ### 4.3 App móvil (Android + iOS)

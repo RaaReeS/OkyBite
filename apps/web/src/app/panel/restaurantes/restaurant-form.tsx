@@ -1,6 +1,6 @@
 "use client";
 
-import { slugify } from "@safebite/core";
+import { slugify } from "@okybite/core";
 import { useActionState, useId, useState } from "react";
 import { FormStatus } from "@/components/form-status";
 import { Alert } from "@/components/ui/alert";

@@ -28,7 +28,7 @@ export async function GET() {
   return new Response(JSON.stringify(data, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="safebite-datos-${today}.json"`,
+      "Content-Disposition": `attachment; filename="okybite-datos-${today}.json"`,
       "Cache-Control": "private, no-store",
     },
   });

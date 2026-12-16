@@ -6,7 +6,7 @@ import {
   normalizeImportedDish,
   parseMenuResponse,
   type ImportedDish,
-} from "@safebite/core";
+} from "@okybite/core";
 import { notFound, redirect } from "next/navigation";
 import { getMessages } from "@/i18n";
 import { requireRestaurantOwner } from "@/lib/auth";

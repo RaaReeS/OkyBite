@@ -18,7 +18,7 @@ export async function exportMyData(now: Date = new Date()): Promise<ExportResult
     return {
       ok: true,
       json: JSON.stringify(data, null, 2),
-      fileName: `safebite-datos-${now.toISOString().slice(0, 10)}.json`,
+      fileName: `okybite-datos-${now.toISOString().slice(0, 10)}.json`,
     };
   } catch {
     return { ok: false, reason: "failed" };

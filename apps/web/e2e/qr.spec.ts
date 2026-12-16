@@ -27,7 +27,7 @@ test.describe("código QR", () => {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toBe("image/png");
     expect(response.headers()["content-disposition"]).toBe(
-      `attachment; filename="safebite-qr-${slug}.png"`,
+      `attachment; filename="okybite-qr-${slug}.png"`,
     );
     expect(response.headers()["cache-control"]).toContain("no-store");
     expect(await decodeQr(response)).toBe(`http://localhost:3000/r/${slug}`);
@@ -39,7 +39,7 @@ test.describe("código QR", () => {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toBe("application/pdf");
     expect(response.headers()["content-disposition"]).toBe(
-      `attachment; filename="safebite-qr-${slug}.pdf"`,
+      `attachment; filename="okybite-qr-${slug}.pdf"`,
     );
     const body = await response.body();
     expect(body.subarray(0, 5).toString()).toBe("%PDF-");

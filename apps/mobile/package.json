@@ -1,5 +1,5 @@
 {
-  "name": "@safebite/mobile",
+  "name": "@okybite/mobile",
   "version": "0.0.0",
   "license": "PolyForm-Noncommercial-1.0.0",
   "main": "expo-router/entry",
@@ -7,7 +7,7 @@
     "@expo-google-fonts/inter": "^0.4.2",
     "@expo/vector-icons": "^15.1.1",
     "@react-native-async-storage/async-storage": "2.2.0",
-    "@safebite/core": "workspace:*",
+    "@okybite/core": "workspace:*",
     "@supabase/supabase-js": "^2.119.0",
     "aes-js": "^3.1.2",
     "expo": "~58.0.23",

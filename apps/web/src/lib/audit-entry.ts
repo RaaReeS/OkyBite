@@ -1,5 +1,5 @@
-import { ALLERGEN_LABELS, formatCents, isAllergen, isAllergenLevel } from "@safebite/core";
-import type { Database, Json } from "@safebite/core";
+import { ALLERGEN_LABELS, formatCents, isAllergen, isAllergenLevel } from "@okybite/core";
+import type { Database, Json } from "@okybite/core";
 import type { getMessages } from "@/i18n";
 
 export type MenuAuditRow = Database["public"]["Tables"]["menu_audit_log"]["Row"];

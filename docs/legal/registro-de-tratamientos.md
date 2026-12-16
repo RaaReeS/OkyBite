@@ -1,4 +1,4 @@
-# Registro de actividades de tratamiento de SafeBite
+# Registro de actividades de tratamiento de OkyBite
 
 > **BORRADOR pendiente de revisión legal** (fase 8 de la hoja de ruta). Redactado a partir de lo que
 > hace el producto hoy, no de asesoría jurídica. Las bases legales, los plazos y las
@@ -9,7 +9,7 @@
 
 ## Responsable y encargados
 
-- **Responsable del tratamiento:** _por completar_ (titular de SafeBite, con su domicilio y email de
+- **Responsable del tratamiento:** _por completar_ (titular de OkyBite, con su domicilio y email de
   contacto de privacidad). No hay delegado de protección de datos designado.
 - **Encargados y destinatarios técnicos:**
 
@@ -71,7 +71,7 @@ Cada fila: finalidad · base legal propuesta · datos · destinatarios · plazo 
 
 ### 5. Solicitudes «Pide este restaurante»
 
-- **Finalidad:** priorizar qué restaurantes invitar a SafeBite.
+- **Finalidad:** priorizar qué restaurantes invitar a OkyBite.
 - **Base legal propuesta:** interés legítimo; consentimiento implícito al enviar la solicitud.
 - **Datos:** nombre y ciudad del restaurante, asociados a la cuenta del solicitante.
 - **Destinatarios:** el administrador solo ve cuántas personas lo pidieron, no quién.

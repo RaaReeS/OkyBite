@@ -46,9 +46,7 @@ describe("withDevHost", () => {
 
   it("nunca toca una dirección de producción", () => {
     expect(withDevHost("https://abc.supabase.co", "172.20.10.12")).toBe("https://abc.supabase.co");
-    expect(withDevHost("https://safebitee.vercel.app", "192.168.1.137")).toBe(
-      "https://safebitee.vercel.app",
-    );
+    expect(withDevHost("https://okybite.example", "192.168.1.137")).toBe("https://okybite.example");
   });
 
   it("no cambia nada con un túnel de Expo o sin IP del PC", () => {

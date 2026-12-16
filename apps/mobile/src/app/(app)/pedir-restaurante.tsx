@@ -1,4 +1,4 @@
-import { restaurantRequestSchema } from "@safebite/core";
+import { restaurantRequestSchema } from "@okybite/core";
 import { Stack } from "expo-router";
 import { useState } from "react";
 import { Button } from "@/components/button";

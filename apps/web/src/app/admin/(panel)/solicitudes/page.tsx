@@ -9,7 +9,7 @@ import {
 } from "@/lib/data/restaurant-requests";
 import { setRequestStatus } from "./actions";
 
-export const metadata: Metadata = { title: "Solicitudes de restaurantes · SafeBite" };
+export const metadata: Metadata = { title: "Solicitudes de restaurantes · OkyBite" };
 
 type Filter = "pendientes" | "anadidos" | "todas";
 

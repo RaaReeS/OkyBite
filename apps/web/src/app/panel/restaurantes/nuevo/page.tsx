@@ -6,7 +6,7 @@ import { requireRestaurantOwner } from "@/lib/auth";
 import { createRestaurant } from "../actions";
 import { RestaurantForm } from "../restaurant-form";
 
-export const metadata: Metadata = { title: "Nuevo restaurante · SafeBite" };
+export const metadata: Metadata = { title: "Nuevo restaurante · OkyBite" };
 
 export default async function NewRestaurantPage() {
   const t = getMessages();

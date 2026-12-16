@@ -27,7 +27,7 @@ test.describe("verificación del restaurante (panel del dueño)", () => {
 
     await page.goto(`${url}/qr`);
     await expect(
-      page.getByText(/pendiente de verificación por el equipo de SafeBite/),
+      page.getByText(/pendiente de verificación por el equipo de OkyBite/),
     ).toBeVisible();
     await page.goto(`/r/${slug}`);
     await expect(page.getByRole("heading", { name })).toHaveCount(0);

@@ -61,7 +61,7 @@ y la fuente `font-sans` (Inter).
       `body` incluye «Inter».
 - [ ] Ejecutarlo y comprobar que falla, porque las variables no existen y la fuente es Arial.
 - [ ] Implementar las variables en claro y oscuro, `@theme inline`, Inter con
-      `next/font/google`, la regla `@media print` en claro y `.safebite-popup` con variables.
+      `next/font/google`, la regla `@media print` en claro y `.okybite-popup` con variables.
 - [ ] El test pasa en los dos modos.
 - [ ] Commit.
 
@@ -84,7 +84,7 @@ y la fuente `font-sans` (Inter).
 
 - [ ] Rediseñar las piezas existentes sin cambiar sus props ni sus roles, y crear las
       nuevas. Todas usan solo variables y anillo de foco verde.
-- [ ] `pnpm lint`, `pnpm --filter @safebite/web typecheck` y `pnpm test:e2e`: todo pasa.
+- [ ] `pnpm lint`, `pnpm --filter @okybite/web typecheck` y `pnpm test:e2e`: todo pasa.
 - [ ] Commit.
 
 ### Tarea 3: Cabeceras y navegación (fase 2)

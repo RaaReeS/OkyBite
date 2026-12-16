@@ -7,7 +7,7 @@ const secureStore = (SecureStore as unknown as { __store: Map<string, string> })
 const SESSION = JSON.stringify({
   access_token: "token-de-acceso-muy-secreto",
   refresh_token: "token-de-refresco-secreto",
-  user: { email: "comensal@safebite.test" },
+  user: { email: "comensal@okybite.test" },
 });
 const KEY = "sb-127-auth-token";
 
@@ -28,7 +28,7 @@ describe("secureSessionStorage", () => {
     const stored = await AsyncStorage.getItem(KEY);
     expect(stored).not.toBeNull();
     expect(stored).not.toContain("token-de-acceso");
-    expect(stored).not.toContain("comensal@safebite.test");
+    expect(stored).not.toContain("comensal@okybite.test");
     expect(stored).toMatch(/^[0-9a-f]+$/);
   });
 

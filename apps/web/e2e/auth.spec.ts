@@ -47,7 +47,7 @@ test.describe("registro", () => {
     page,
   }) => {
     const email = uniqueEmail();
-    const subject = "Confirma tu cuenta de SafeBite";
+    const subject = "Confirma tu cuenta de OkyBite";
     await page.goto("/registro");
     await page.getByLabel("Soy un restaurante").check();
     await page.getByLabel("Email").fill(email);
@@ -204,7 +204,7 @@ test.describe("comensales", () => {
     await page.getByRole("button", { name: "Crear cuenta" }).click();
     await expect(page.getByRole("status")).toContainText("Te hemos enviado un email");
 
-    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de SafeBite"));
+    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de OkyBite"));
     await expect(page).toHaveURL(/\/comensal\?aviso=cuenta$/);
     await expect(page.getByRole("status")).toContainText("Tu cuenta está confirmada");
     await page.goto("/panel");
@@ -232,7 +232,7 @@ test.describe("comensales", () => {
   }) => {
     const email = uniqueEmail("comensal");
     await signUpDinerViaApi(email);
-    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de SafeBite"));
+    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de OkyBite"));
     await expect(page).toHaveURL(/\/comensal\?aviso=cuenta$/);
     await expect(page.getByRole("status")).toContainText("Tu cuenta está confirmada");
   });
@@ -240,12 +240,12 @@ test.describe("comensales", () => {
   test("si cambian la contraseña con el enlace, terminan en su área", async ({ page }) => {
     const email = uniqueEmail("comensal");
     await signUpDinerViaApi(email);
-    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de SafeBite"));
+    await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de OkyBite"));
     await page.goto("/recuperar");
     await page.getByLabel("Email").fill(email);
     await page.getByRole("button", { name: "Enviar enlace" }).click();
     await expect(page.getByRole("status")).toContainText("Si existe una cuenta");
-    await page.goto(await getAuthLinkFromEmail(email, "Restablece tu contraseña de SafeBite"));
+    await page.goto(await getAuthLinkFromEmail(email, "Restablece tu contraseña de OkyBite"));
     await expect(page).toHaveURL(/\/nueva-contrasena$/);
     await page.getByLabel("Contraseña nueva").fill("otra-contraseña-nueva");
     await page.getByLabel("Repite la contraseña").fill("otra-contraseña-nueva");
@@ -267,7 +267,7 @@ test.describe("recuperación de contraseña", () => {
     await page.getByRole("button", { name: "Enviar enlace" }).click();
     await expect(page.getByRole("status")).toContainText("Si existe una cuenta con ese email");
 
-    await page.goto(await getAuthLinkFromEmail(email, "Restablece tu contraseña de SafeBite"));
+    await page.goto(await getAuthLinkFromEmail(email, "Restablece tu contraseña de OkyBite"));
     await expect(page).toHaveURL(/\/nueva-contrasena$/);
     await page.getByLabel("Contraseña nueva").fill("otra-contraseña-nueva");
     await page.getByLabel("Repite la contraseña").fill("otra-contraseña-nueva");

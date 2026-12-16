@@ -1,6 +1,6 @@
 "use client";
 
-import { ALLERGENS, ALLERGEN_LABELS, type Allergen } from "@safebite/core";
+import { ALLERGENS, ALLERGEN_LABELS, type Allergen } from "@okybite/core";
 import Link from "next/link";
 import { useActionState, useId } from "react";
 import { AllergenIcon } from "@/components/menu/allergen-icon";

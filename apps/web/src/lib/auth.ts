@@ -1,5 +1,5 @@
 import "server-only";
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";

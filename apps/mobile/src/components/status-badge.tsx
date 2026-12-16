@@ -1,4 +1,4 @@
-import { FILTER_STATUS_LABELS, type FilterStatus } from "@safebite/core";
+import { FILTER_STATUS_LABELS, type FilterStatus } from "@okybite/core";
 import { StyleSheet, Text, View } from "react-native";
 import { fonts, radius, spacing } from "@/theme";
 

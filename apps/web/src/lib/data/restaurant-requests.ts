@@ -1,5 +1,5 @@
 import "server-only";
-import type { Database } from "@safebite/core";
+import type { Database } from "@okybite/core";
 import { requireAdmin } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 

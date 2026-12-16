@@ -25,7 +25,7 @@ export const mockAuth = {
 
 export const supabaseModule = { supabase: { auth: mockAuth } };
 
-export function fakeSession(email = "comensal@safebite.test"): Session {
+export function fakeSession(email = "comensal@okybite.test"): Session {
   return {
     access_token: "token",
     refresh_token: "refresh",

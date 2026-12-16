@@ -1,5 +1,5 @@
 import "server-only";
-import { isAllergen, type Allergen, type Database } from "@safebite/core";
+import { isAllergen, type Allergen, type Database } from "@okybite/core";
 import { notFound } from "next/navigation";
 import { requireDiner } from "@/lib/auth";
 import { isUuid } from "@/lib/ids";

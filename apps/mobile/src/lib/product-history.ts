@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { isValidBarcode, type OffProduct } from "@safebite/core";
+import { isValidBarcode, type OffProduct } from "@okybite/core";
 
 /**
  * Historial de productos escaneados, guardado SOLO en el móvil (nunca se sube
@@ -15,7 +15,7 @@ export const HISTORY_LIMIT = 30;
 export type HistoryEntry = Omit<OffProduct, "ingredientsText"> & { scannedAt: string };
 
 function storageKey(userId: string): string {
-  return `safebite.product-history.${userId}`;
+  return `okybite.product-history.${userId}`;
 }
 
 function optionalTags(value: unknown): string[] | null {

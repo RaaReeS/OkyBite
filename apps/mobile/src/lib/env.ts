@@ -25,7 +25,7 @@ export const env = {
     "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
     process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
   ),
-  /** Web de SafeBite (términos, privacidad), sin barra final. */
+  /** Web de OkyBite (términos, privacidad), sin barra final. */
   siteUrl: withDevHost(
     required("EXPO_PUBLIC_SITE_URL", process.env.EXPO_PUBLIC_SITE_URL),
     devHost,

@@ -1,6 +1,6 @@
 "use server";
 
-import { ALLERGENS, type Allergen } from "@safebite/core";
+import { ALLERGENS, type Allergen } from "@okybite/core";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { getMessages } from "@/i18n";

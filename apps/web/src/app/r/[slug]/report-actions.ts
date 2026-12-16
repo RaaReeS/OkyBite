@@ -1,6 +1,6 @@
 "use server";
 
-import { isReportReason, validateReportDetails } from "@safebite/core";
+import { isReportReason, validateReportDetails } from "@okybite/core";
 import { getMessages } from "@/i18n";
 import { getCurrentUser } from "@/lib/auth";
 import { createMenuReport } from "@/lib/data/reports";

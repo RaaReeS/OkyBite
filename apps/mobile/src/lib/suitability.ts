@@ -1,4 +1,4 @@
-import { suitabilityByRestaurant, type Allergen, type SuitabilitySummary } from "@safebite/core";
+import { suitabilityByRestaurant, type Allergen, type SuitabilitySummary } from "@okybite/core";
 import { supabase } from "./supabase";
 
 /**

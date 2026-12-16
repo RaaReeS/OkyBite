@@ -1,4 +1,4 @@
-import type { Coordinates } from "@safebite/core";
+import type { Coordinates } from "@okybite/core";
 import * as Location from "expo-location";
 
 export type LocationResult =

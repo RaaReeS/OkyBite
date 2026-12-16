@@ -5,7 +5,7 @@ import { getPeopleIfDiner } from "@/lib/data/health-profile";
 import { listPublicMenus, listPublishedRestaurants } from "@/lib/data/published-restaurants";
 import { RestaurantFinder } from "./restaurant-finder";
 
-export const metadata: Metadata = { title: "Restaurantes · SafeBite" };
+export const metadata: Metadata = { title: "Restaurantes · OkyBite" };
 
 export default async function RestaurantsPage() {
   const t = getMessages();

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Colores de SafeBite: los mismos que la app (apps/mobile/src/theme.ts), con su
+ * Colores de OkyBite: los mismos que la app (apps/mobile/src/theme.ts), con su
  * versión oscura. Las páginas usan solo estas variables (bg-card, text-muted…),
  * nunca colores sueltos. Contraste WCAG AA comprobado en e2e/theme.spec.ts.
  */
@@ -195,7 +195,7 @@ body {
  * Ficha de un restaurante en el mapa (MapLibre): usa los colores del tema para
  * leerse bien en claro y en oscuro.
  */
-.safebite-popup .maplibregl-popup-content {
+.okybite-popup .maplibregl-popup-content {
   background: var(--card);
   color: var(--fg);
   font-size: 0.9375rem;
@@ -204,11 +204,11 @@ body {
   border-radius: 1rem;
   box-shadow: var(--shadow-raised);
 }
-.safebite-popup .maplibregl-popup-tip {
+.okybite-popup .maplibregl-popup-tip {
   border-top-color: var(--card);
   border-bottom-color: var(--card);
 }
-.safebite-popup .maplibregl-popup-close-button {
+.okybite-popup .maplibregl-popup-close-button {
   color: var(--muted);
   font-size: 1.25rem;
   padding: 0 0.4rem;

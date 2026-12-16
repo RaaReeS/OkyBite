@@ -1,6 +1,6 @@
 "use client";
 
-import { REPORT_REASONS, REPORT_REASON_LABELS, REPORT_DETAILS_MAX } from "@safebite/core";
+import { REPORT_REASONS, REPORT_REASON_LABELS, REPORT_DETAILS_MAX } from "@okybite/core";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { reportDish } from "@/app/r/[slug]/report-actions";

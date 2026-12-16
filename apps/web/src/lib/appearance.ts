@@ -4,7 +4,7 @@
  */
 export type Appearance = "system" | "light" | "dark";
 
-export const APPEARANCE_STORAGE_KEY = "safebite.appearance";
+export const APPEARANCE_STORAGE_KEY = "okybite.appearance";
 
 export function isAppearance(value: unknown): value is Appearance {
   return value === "system" || value === "light" || value === "dark";

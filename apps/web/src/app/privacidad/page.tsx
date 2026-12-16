@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Política de privacidad · SafeBite" };
+export const metadata: Metadata = { title: "Política de privacidad · OkyBite" };
 
 // BORRADOR: pendiente de revisión legal (fase 8 de la hoja de ruta).
 export default function PrivacyPage() {
@@ -68,7 +68,7 @@ export default function PrivacyPage() {
       <h2>Solicitudes de restaurantes</h2>
       <p>
         Si pides que un restaurante se dé de alta, guardamos el nombre del restaurante y la ciudad
-        asociados a tu cuenta. El equipo de SafeBite solo ve cuántas personas lo han pedido, no
+        asociados a tu cuenta. El equipo de OkyBite solo ve cuántas personas lo han pedido, no
         quién.
       </p>
 
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
       <p>
         Si avisas de un error en un plato o en una carta, guardamos tu aviso asociado a tu cuenta:
         el motivo y, si lo escribes, un texto libre (no incluyas datos de salud). El equipo de
-        SafeBite ve el motivo y el texto, pero no quién avisó. El restaurante solo recibe un aviso
+        OkyBite ve el motivo y el texto, pero no quién avisó. El restaurante solo recibe un aviso
         anónimo de los errores graves (alérgenos), sin tu identidad ni tu texto. Si borras tu
         cuenta, el aviso se conserva sin tu identidad y su texto se borra.
       </p>

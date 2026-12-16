@@ -4,7 +4,7 @@ import {
   type Coordinates,
   type FilterStatus,
   type SuitabilitySummary,
-} from "@safebite/core";
+} from "@okybite/core";
 import { Icon } from "@/components/icon";
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useState } from "react";

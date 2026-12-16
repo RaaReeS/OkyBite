@@ -1,5 +1,5 @@
 {
-  "name": "@safebite/web",
+  "name": "@okybite/web",
   "version": "0.1.0",
   "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.0",
-    "@safebite/core": "workspace:*",
+    "@okybite/core": "workspace:*",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
     "maplibre-gl": "^6.18.0",

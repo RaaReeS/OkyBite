@@ -1,4 +1,4 @@
-import type { ReportReason } from "@safebite/core";
+import type { ReportReason } from "@okybite/core";
 import { supabase } from "./supabase";
 
 export type CreateReportResult =

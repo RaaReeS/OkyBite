@@ -1,5 +1,5 @@
 import "server-only";
-import { isAllergen, type Allergen } from "@safebite/core";
+import { isAllergen, type Allergen } from "@okybite/core";
 import { getCurrentUser, requireDiner } from "@/lib/auth";
 import { getMyFamily } from "@/lib/data/family";
 import { createSupabaseServerClient } from "@/lib/supabase/server";

@@ -14,13 +14,13 @@ export function formAlert(page: Page) {
   return page.locator('[role="alert"]:not(#__next-route-announcer__)');
 }
 
-export const SEED_DINER = { email: "comensal@safebite.test", password: "password123" };
+export const SEED_DINER = { email: "comensal@okybite.test", password: "password123" };
 
 export const DEFAULT_PASSWORD = "contraseña-de-prueba";
 
 /** Email único por test, para que los tests no interfieran entre sí. */
 export function uniqueEmail(prefix = "dueno"): string {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@safebite.test`;
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@okybite.test`;
 }
 
 type MailpitSummary = { ID: string; Subject: string };
@@ -48,7 +48,7 @@ export async function getAuthLinkFromEmail(to: string, subject: string): Promise
   return link as string;
 }
 
-export const ADMIN_EMAIL_CODE_SUBJECT = "Tu código de acceso a la administración de SafeBite";
+export const ADMIN_EMAIL_CODE_SUBJECT = "Tu código de acceso a la administración de OkyBite";
 
 /** Espera un email de código de administrador posterior a `afterCount` y devuelve el código. */
 export async function getAdminEmailCode(to: string, afterCount: number): Promise<string> {
@@ -93,7 +93,7 @@ export async function registerOwner(page: Page, email = uniqueEmail()): Promise<
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByRole("status")).toContainText("Te hemos enviado un email");
 
-  await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de SafeBite"));
+  await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de OkyBite"));
   await expect(page).toHaveURL(/\/panel$/);
   return email;
 }
@@ -108,7 +108,7 @@ export async function registerDiner(page: Page, email = uniqueEmail("comensal"))
   await page.getByRole("button", { name: "Crear cuenta" }).click();
   await expect(page.getByRole("status")).toContainText("Te hemos enviado un email");
 
-  await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de SafeBite"));
+  await page.goto(await getAuthLinkFromEmail(email, "Confirma tu cuenta de OkyBite"));
   await expect(page).toHaveURL(/\/comensal\?aviso=cuenta$/);
   return email;
 }
@@ -187,12 +187,12 @@ export async function signUpDinerViaApi(email: string, password = DEFAULT_PASSWO
   expect(response.status).toBe(200);
 }
 
-export const SEED_OWNER = { email: "restaurante@safebite.test", password: "password123" };
-export const SEED_ADMIN = { email: "admin@safebite.test", password: "password123" };
+export const SEED_OWNER = { email: "restaurante@okybite.test", password: "password123" };
+export const SEED_ADMIN = { email: "admin@okybite.test", password: "password123" };
 /** Clave TOTP del autenticador del admin del seed (solo local). */
 export const SEED_ADMIN_TOTP_SECRET = "JBSWY3DPEHPK3PXP";
 /** Admin del seed sin verificación en dos pasos configurada. */
-export const SEED_NEW_ADMIN = { email: "admin-nuevo@safebite.test", password: "password123" };
+export const SEED_NEW_ADMIN = { email: "admin-nuevo@okybite.test", password: "password123" };
 
 function base32Decode(value: string): Buffer {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";

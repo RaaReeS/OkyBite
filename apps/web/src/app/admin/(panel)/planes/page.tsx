@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { setAccountPlan } from "./actions";
 import { PlanForm } from "./plan-form";
 
-export const metadata: Metadata = { title: "Planes · SafeBite" };
+export const metadata: Metadata = { title: "Planes · OkyBite" };
 
 export default async function PlansPage() {
   const t = getMessages();

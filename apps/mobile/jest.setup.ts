@@ -25,7 +25,7 @@ jest.mock("expo-secure-store", () => {
 // Variables de entorno de prueba (el cliente de Supabase se simula en cada test).
 process.env.EXPO_PUBLIC_SUPABASE_URL = "http://supabase.test";
 process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test";
-process.env.EXPO_PUBLIC_SITE_URL = "https://safebite.test";
+process.env.EXPO_PUBLIC_SITE_URL = "https://okybite.test";
 
 // El mapa nativo no existe en jest: MapView y Marker son vistas que muestran su
 // contenido, y el Callout es un botón (pulsarlo = tocar la ficha del marcador).

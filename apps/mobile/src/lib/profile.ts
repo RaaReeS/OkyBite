@@ -1,4 +1,4 @@
-import { isAllergen, type Allergen } from "@safebite/core";
+import { isAllergen, type Allergen } from "@okybite/core";
 import { supabase } from "./supabase";
 
 /**

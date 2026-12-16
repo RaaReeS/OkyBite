@@ -1,4 +1,4 @@
-import { ALLERGEN_LABELS } from "@safebite/core";
+import { ALLERGEN_LABELS } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Alert } from "@/components/ui/alert";
@@ -9,7 +9,7 @@ import { getMyHealthProfile } from "@/lib/data/health-profile";
 import { addFamilyMember } from "./actions";
 import { AddMemberForm } from "./family-forms";
 
-export const metadata: Metadata = { title: "Mi familia · SafeBite" };
+export const metadata: Metadata = { title: "Mi familia · OkyBite" };
 
 export default async function FamilyPage({ searchParams }: PageProps<"/comensal/familia">) {
   const t = getMessages();

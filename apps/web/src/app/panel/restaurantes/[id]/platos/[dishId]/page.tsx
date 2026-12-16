@@ -1,4 +1,4 @@
-import { centsToPriceInput } from "@safebite/core";
+import { centsToPriceInput } from "@okybite/core";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -8,7 +8,7 @@ import { deleteDish, saveDishAllergens, updateDish } from "../actions";
 import { DishForm } from "../dish-form";
 import { AllergenEditor } from "./allergen-editor";
 
-export const metadata: Metadata = { title: "Plato · SafeBite" };
+export const metadata: Metadata = { title: "Plato · OkyBite" };
 
 export default async function DishPage({
   params,

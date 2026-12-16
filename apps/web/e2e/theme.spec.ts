@@ -70,7 +70,7 @@ for (const { colorScheme, chosen, name } of CASES) {
     test.beforeEach(async ({ page }) => {
       if (chosen !== null) {
         await page.addInitScript(
-          (value) => localStorage.setItem("safebite.appearance", value),
+          (value) => localStorage.setItem("okybite.appearance", value),
           chosen,
         );
       }

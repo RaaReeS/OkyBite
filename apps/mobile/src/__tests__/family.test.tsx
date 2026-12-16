@@ -1,4 +1,4 @@
-import { ALLERGENS, type AllergenDeclaration } from "@safebite/core";
+import { ALLERGENS, type AllergenDeclaration } from "@okybite/core";
 import { fireEvent, screen, waitFor } from "@testing-library/react-native";
 import { renderRouter } from "expo-router/testing-library";
 import { Alert } from "react-native";

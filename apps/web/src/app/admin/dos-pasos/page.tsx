@@ -18,7 +18,7 @@ import {
 } from "./actions";
 import { CodeForm, EmailCodeFlow, EnrollFlow } from "./two-factor-forms";
 
-export const metadata: Metadata = { title: "Verificación en dos pasos · SafeBite" };
+export const metadata: Metadata = { title: "Verificación en dos pasos · OkyBite" };
 
 export default function TwoFactorPage({ searchParams }: PageProps<"/admin/dos-pasos">) {
   const t = getMessages();

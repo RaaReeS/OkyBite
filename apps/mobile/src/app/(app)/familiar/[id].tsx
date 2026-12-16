@@ -1,4 +1,4 @@
-import type { Allergen } from "@safebite/core";
+import type { Allergen } from "@okybite/core";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { StyleSheet, Alert, Text, View } from "react-native";

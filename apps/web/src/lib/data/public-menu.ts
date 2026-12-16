@@ -1,5 +1,5 @@
 import "server-only";
-import { groupDeclarationsByDish, isValidSlug, type Database } from "@safebite/core";
+import { groupDeclarationsByDish, isValidSlug, type Database } from "@okybite/core";
 import { createClient } from "@supabase/supabase-js";
 import { env } from "@/env";
 
