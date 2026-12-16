@@ -10,6 +10,8 @@ Plataforma para personas con alergias, intolerancias y dietas específicas que q
 
 La información de alérgenos es la **declarada por cada establecimiento**: confirma siempre con el establecimiento y revisa la etiqueta física.
 
+Demo: https://safebitee.vercel.app/
+
 ## Tecnología
 
 Monorepo en TypeScript con pnpm y Turborepo:
